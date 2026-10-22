@@ -1,0 +1,27 @@
+Wegen der aktuellen Änderung in ESP-Home beim kompilieren meiner VA's 
+gibt es nun die Version 1.1 der neuen Universal Firmware: 
+GGFW-ESP32S3-VAxx_Universal_1.1.yaml
+
+
+
+Hier die Änderunge im Überblick
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Bereinigen — AtomSat-1
+INFO ESPHome 2026.10.0
+INFO Reading configuration /config/esphome/m5stack-atom-echo-0b1ab0.yaml...
+Failed config
+media_player.speaker: [source /config/esphome/m5stack-atom-echo-0b1ab0.yaml:75]
+  platform: speaker
+  name: None
+  id: echo_media_player
+  announcement_pipeline:
+    speaker: echo_speaker
+    format: WAV
+  The 'codec_support_enabled' option has been removed in ESPHome 2026.10.0.
+  Codec support is now determined from the pipeline 'format' setting.
+  Set 'format: NONE' on the pipeline to enable all codecs.
+  codec_support_enabled: False
+  buffer_size: 6000
+  volume_min: 0.4
+  files:
