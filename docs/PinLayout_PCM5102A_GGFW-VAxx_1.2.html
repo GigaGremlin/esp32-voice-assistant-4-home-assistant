@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Pin-Layout GGFW-ESP32S3-VAxx 1.2 (PCM5102A)</title>
+<style>
+  body { font-family: "Segoe UI", Arial, sans-serif; margin: 24px; color: #222; background:#fafafa; }
+  h1 { font-size: 22px; } h2 { font-size: 17px; margin-top: 28px; border-bottom: 2px solid #1565c0; padding-bottom: 4px; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0; background:#fff; }
+  th, td { border: 1px solid #bbb; padding: 6px 10px; text-align: left; font-size: 14px; }
+  th { background: #1565c0; color: #fff; }
+  tr:nth-child(even) { background: #f0f4fa; }
+  .warn { background: #fff3cd; border-left: 6px solid #e65100; padding: 10px 14px; margin: 14px 0; font-size: 14px; }
+  .danger { background: #fdecea; border-left: 6px solid #c62828; padding: 10px 14px; margin: 14px 0; font-size: 14px; }
+  .info { background: #e8f5e9; border-left: 6px solid #2e7d32; padding: 10px 14px; margin: 14px 0; font-size: 14px; }
+  .c-red { color:#c62828; font-weight:bold; } .c-white { color:#555; font-weight:bold; }
+  .c-green { color:#2e7d32; font-weight:bold; } .c-blue { color:#1565c0; font-weight:bold; }
+  .c-black { color:#000; font-weight:bold; }
+  .badge { display:inline-block; background:#c62828; color:#fff; border-radius:4px; padding:1px 8px; font-size:12px; }
+  svg { background:#fff; border:1px solid #bbb; border-radius:6px; }
+</style>
+</head>
+<body>
+
+<h1>🔌 Pin-Layout: GGFW-ESP32S3-VAxx Universal 1.2 — PCM5102A (Line-Out)</h1>
+<p>ESP32-S3 DevKitC-1 &nbsp;|&nbsp; Firmware: GGFW-ESP32S3-VAxx_Universal_1.2_PCM5102A.yaml &nbsp;|&nbsp; Stand: 13.12.2026</p>
+
+<div class="danger"><b>⚠ WICHTIGSTE REGEL:</b> Der <b>SCK-Pin des PCM5102A muss auf GND</b> (steht dann direkt auf der Lötseite an der GND-Leitung an, z.&nbsp;B. über einen dünnen Draht zur GND-Pinleiste). Ohne diese Verbindung gibt es <b>komplett keinen Ton</b> — der PCM5102A braucht dann seinen internen PLL.</div>
+
+<h2>1. NEU: PCM5102A statt MAX98357A <span class="badge">NEU LÖTEN</span></h2>
+
+<table>
+  <tr><th>ESP32-S3 Pin</th><th>Drahtfarbe (Dein Schema)</th><th>PCM5102A Pin</th><th>Bedeutung</th></tr>
+  <tr><td><b>GPIO5</b></td><td class="c-red">rot</td><td><b>BCK</b></td><td>Bit-Takt (unverändert wie beim MAX98357A)</td></tr>
+  <tr><td><b>GPIO6</b></td><td class="c-white">weiß</td><td><b>LRCK / FS / WS</b></td><td>Kanal-Takt (unverändert)</td></tr>
+  <tr><td><b>GPIO7</b></td><td class="c-green">grün</td><td><b>DIN</b></td><td>Serialdaten (unverändert)</td></tr>
+  <tr><td><b>GPIO21</b></td><td class="c-blue">blau</td><td><b>XSMT</b> (Mute)</td><td><i>optional</i> — Anti-Plopp via Firmware (HIGH=Ton, LOW=stumm)</td></tr>
+  <tr><td><b>GND</b></td><td class="c-black">schwarz</td><td><b>GND</b></td><td>Masse (gemeinsam mit ESP32!)</td></tr>
+  <tr><td><b>3,3V</b></td><td class="c-red">rot</td><td><b>VCC / 3.3V</b></td><td>Versorgung — <b>nicht 5V</b>, außer das Board hat einen eigenen Regler (sieh Hinweis!)</td></tr>
+  <tr><td><b>GND</b></td><td class="c-black">schwarz</td><td><b>SCK</b></td><td>⚠ Auf GND legen = Betrieb ohne MCLK (Pflicht!)</td></tr>
+</table>
+
+<div class="warn"><b>Board-Typ beachten:</b> Viele fertige PCM5102A-Module haben bereits einen Spannungsregler (dann darf/ soll <b>VIN mit 5V</b> beschaltet werden, z.&nbsp;B. aus dem USB-5V des DevKitC) und SCK schon intern auf GND gezogen. <b>Nicht blind anladen:</b> Erst auf dem Modul nachschauen, ob „5V/VIN“ oder „3.3V“ draufsteht und ob SCK bereits mit GND verbunden ist. Bei nacktem PCM5102A-Chip: immer 3,3V + SCK→GND.</div>
+
+<div class="warn"><b>FMT-Pins (Datenformat):</b> Müssen für <b>32-Bit-I²S</b> konfiguriert sein. Auf fertigen Modulen sind sie meist fest beschaltet (passt zu ESPHome). Beim Nacktchip: FMT-Pins gemäß Datenblatt Tabelle „I²S mode, 32-bit“ beschalten.</div>
+
+<h2>2. Verdrahtungsplan PCM5102A (Bild)</h2>
+
+<svg width="880" height="430" viewBox="0 0 880 430">
+  <!-- ESP32 Box -->
+  <rect x="20" y="20" width="230" height="390" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+  <text x="135" y="45" text-anchor="middle" font-weight="bold" font-size="15">ESP32-S3 DevKitC-1</text>
+  <text x="40" y="90" font-size="13" font-weight="bold">GPIO5</text>
+  <text x="40" y="130" font-size="13" font-weight="bold">GPIO6</text>
+  <text x="40" y="170" font-size="13" font-weight="bold">GPIO7</text>
+  <text x="40" y="210" font-size="13" font-weight="bold">GPIO21</text>
+  <text x="40" y="255" font-size="13" font-weight="bold">3,3V</text>
+  <text x="40" y="295" font-size="13" font-weight="bold">GND</text>
+  <text x="40" y="335" font-size="13" fill="#666">(Rest wie bisher:</text>
+  <text x="40" y="355" font-size="13" fill="#666">GPIO1/2/8 Mic,</text>
+  <text x="40" y="375" font-size="13" fill="#666">GPIO42/43/44 Radar,</text>
+  <text x="40" y="395" font-size="13" fill="#666">GPIO18 LED, GPIO20 Button)</text>
+
+  <!-- PCM5102A Box -->
+  <rect x="600" y="60" width="250" height="310" rx="8" fill="#fff8e1" stroke="#e65100" stroke-width="2"/>
+  <text x="725" y="85" text-anchor="middle" font-weight="bold" font-size="15">PCM5102A (I²S-DAC)</text>
+  <text x="620" y="120" font-size="13" font-weight="bold">BCK</text>
+  <text x="620" y="160" font-size="13" font-weight="bold">LRCK / FS</text>
+  <text x="620" y="200" font-size="13" font-weight="bold">DIN</text>
+  <text x="620" y="240" font-size="13" font-weight="bold">XSMT</text>
+  <text x="620" y="280" font-size="13" font-weight="bold">VCC</text>
+  <text x="620" y="320" font-size="13" font-weight="bold">GND</text>
+  <text x="620" y="355" font-size="13" font-weight="bold" fill="#c62828">SCK → GND !!</text>
+
+  <!-- Wires -->
+  <line x1="250" y1="85"  x2="600" y2="115" stroke="#c62828" stroke-width="3"/>
+  <line x1="250" y1="125" x2="600" y2="155" stroke="#888"   stroke-width="3"/>
+  <line x1="250" y1="165" x2="600" y2="195" stroke="#2e7d32" stroke-width="3"/>
+  <line x1="250" y1="205" x2="600" y2="235" stroke="#1565c0" stroke-width="3" stroke-dasharray="7 4"/>
+  <line x1="250" y1="250" x2="600" y2="275" stroke="#c62828" stroke-width="3"/>
+  <line x1="250" y1="290" x2="600" y2="315" stroke="#000"   stroke-width="3"/>
+  <line x1="250" y1="315" x2="600" y2="350" stroke="#000"   stroke-width="3" stroke-dasharray="3 3"/>
+
+  <text x="420" y="90"  font-size="12" fill="#c62828">rot (BCLK)</text>
+  <text x="420" y="130" font-size="12" fill="#555">weiß (LRC)</text>
+  <text x="420" y="170" font-size="12" fill="#2e7d32">grün (DIN)</text>
+  <text x="420" y="210" font-size="12" fill="#1565c0">blau (Mute, optional)</text>
+  <text x="420" y="255" font-size="12" fill="#c62828">rot (3,3V)</text>
+  <text x="420" y="295" font-size="12" fill="#000">schwarz (GND)</text>
+  <text x="420" y="335" font-size="12" fill="#000">schwarz: GND → SCK</text>
+
+  <!-- Audio out -->
+  <rect x="600" y="385" width="250" height="34" rx="6" fill="#e8f5e9" stroke="#2e7d32"/>
+  <text x="725" y="407" text-anchor="middle" font-size="12" fill="#2e7d32">LOUT + ROUT → Anlage / Kopfhörer</text>
+</svg>
+
+<h2>3. Alles andere: UNVERÄNDERT übernehmen <span class="badge" style="background:#2e7d32">BLEIBT WIE VORHER</span></h2>
+
+<table>
+  <tr><th>Bauteil</th><th>ESP32-S3 Pin</th><th>Drahtfarbe</th><th>Anmerkung</th></tr>
+  <tr><td rowspan="4"><b>INMP441 Mikrofon</b></td><td>GPIO1 → SCK</td><td class="c-red">rot</td><td rowspan="4">L/R-Pin → GND, VDD → 3,3V, GND → schwarz</td></tr>
+  <tr><td>GPIO2 → WS</td><td class="c-white">weiß</td></tr>
+  <tr><td>GPIO8 → SD</td><td class="c-green">grün</td></tr>
+  <tr><td>3,3V / GND</td><td class="c-red">rot / <span class="c-black">schwarz</span></td></tr>
+  <tr><td rowspan="5"><b>LD2410 Radar</b></td><td>GPIO43 (ESP TX) → RX des Radars</td><td class="c-red">rot</td><td rowspan="5">Radar-Versorgung: 5V, GND schwarz.<br>GPIO42 = OUT-Pin (zusätzlich zum UART)</td></tr>
+  <tr><td>GPIO44 (ESP RX) → TX des Radars</td><td class="c-green">grün</td></tr>
+  <tr><td>GPIO42 ← OUT-Pin</td><td class="c-white">weiß</td></tr>
+  <tr><td>5V</td><td class="c-red">rot</td></tr>
+  <tr><td>GND</td><td class="c-black">schwarz</td></tr>
+  <tr><td rowspan="3"><b>Externe LED (SK6812)</b></td><td>GPIO18 → DIN</td><td class="c-green">grün</td><td rowspan="3">LED-Versorgung: 5V</td></tr>
+  <tr><td>5V</td><td class="c-red">rot</td></tr>
+  <tr><td>GND</td><td class="c-black">schwarz</td></tr>
+  <tr><td rowspan="2"><b>Button</b></td><td>GPIO20 (BOOT-Taste)</td><td class="c-red">rot</td><td rowspan="2">GND → schwarz</td></tr>
+  <tr><td>GND</td><td class="c-black">schwarz</td></tr>
+</table>
+
+<h2>4. Was ENTFÄLLT</h2>
+<div class="info">
+✔ <b>MAX98357A komplett abbauen/entfernen</b> — er wird nicht mehr gebraucht.<br>
+✔ Sein 5V- und GND-Anschluss entfällt (nur noch falls das PCM5102A-Board 5V-VIN hat, diese 5V stattdessen dorthin geben).<br>
+✔ Der „Gain“-Wide-Standwiderstand (300 Ω) entfällt — den regelt jetzt die Endstufe der Anlage.<br>
+✔ GPIO21 ist <b>nicht mehr Pflicht</b>: Wenn Du den blauen Draht zum XSMT nicht lötest, XSMT am Modul einfach auf 3,3V legen. Dann muss in der YAML der <code>amplifier_switch</code> + seine 3 Referenzen entfernt werden (steht als Kommentar in der Datei).
+</div>
+
+<div class="warn"><b>Audio-Ausgang:</b> LOUT/ROUT liefern ca. 2 V Line-Pegel → ideal für <b>Line-In der Stereo-Anlage</b> und <b>aktive Lautsprecher</b>. <b>Kopfhörer</b> mit ≥ 50 Ω gehen direkt; niederohmige Kopfhörer (&lt; 32 Ω) werden nur leise — dann kleine Kopfhörer-Stufe nachschalten.</div>
+
+<div class="info"><b>Löt-Reihenfolge-Tipp:</b> 1) GND everywhere zuerst (gemeinsame Masse ist Pflicht!), 2) 3,3V/VIN, 3) BCK/LRCK/DIN, 4) SCK→GND, 5) erst dann einschalten. Vor dem ersten Power-On alle Leitungen gegen das Schema abchecken — besonders 3,3V ↔ 5V Verwechslung!</div>
+
+</body>
+</html>
