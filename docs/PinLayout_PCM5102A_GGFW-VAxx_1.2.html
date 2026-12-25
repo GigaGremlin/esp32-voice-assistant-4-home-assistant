@@ -38,7 +38,7 @@
   <tr><td><b>GPIO7</b></td><td class="c-green">grün</td><td><b>DIN</b></td><td>Serialdaten (unverändert)</td></tr>
   <tr><td><b>GPIO21</b></td><td class="c-blue">blau</td><td><b>XSMT</b> (Mute)</td><td><i>optional</i> — Anti-Plopp via Firmware (HIGH=Ton, LOW=stumm)</td></tr>
   <tr><td><b>GND</b></td><td class="c-black">schwarz</td><td><b>GND</b></td><td>Masse (gemeinsam mit ESP32!)</td></tr>
-  <tr><td><b>3,3V</b></td><td class="c-red">rot</td><td><b>VCC / 3.3V</b></td><td>Versorgung — <b>nicht 5V</b>, außer das Board hat einen eigenen Regler (sieh Hinweis!)</td></tr>
+  <tr><td><b>5V</b></td><td class="c-red">rot</td><td><b>VCC / VIN</b></td><td>Versorgung — das PCM5102A-Modul hat einen <b>eigenen Wandler</b> und verträgt <b>3–5V</b>; ich verwende es mit 5V</td></tr>
   <tr><td><b>GND</b></td><td class="c-black">schwarz</td><td><b>SCK</b></td><td>⚠ Auf GND legen = Betrieb ohne MCLK (Pflicht!)</td></tr>
 </table>
 
@@ -56,7 +56,7 @@
   <text x="40" y="130" font-size="13" font-weight="bold">GPIO6</text>
   <text x="40" y="170" font-size="13" font-weight="bold">GPIO7</text>
   <text x="40" y="210" font-size="13" font-weight="bold">GPIO21</text>
-  <text x="40" y="255" font-size="13" font-weight="bold">3,3V</text>
+  <text x="40" y="255" font-size="13" font-weight="bold">5V</text>
   <text x="40" y="295" font-size="13" font-weight="bold">GND</text>
   <text x="40" y="335" font-size="13" fill="#666">(Rest wie bisher:</text>
   <text x="40" y="355" font-size="13" fill="#666">GPIO1/2/8 Mic,</text>
@@ -87,7 +87,7 @@
   <text x="420" y="130" font-size="12" fill="#555">weiß (LRC)</text>
   <text x="420" y="170" font-size="12" fill="#2e7d32">grün (DIN)</text>
   <text x="420" y="210" font-size="12" fill="#1565c0">blau (Mute, optional)</text>
-  <text x="420" y="255" font-size="12" fill="#c62828">rot (3,3V)</text>
+  <text x="420" y="255" font-size="12" fill="#c62828">rot (5V)</text>
   <text x="420" y="295" font-size="12" fill="#000">schwarz (GND)</text>
   <text x="420" y="335" font-size="12" fill="#000">schwarz: GND → SCK</text>
 
@@ -119,14 +119,14 @@
 <h2>4. Was ENTFÄLLT</h2>
 <div class="info">
 ✔ <b>MAX98357A komplett abbauen/entfernen</b> — er wird nicht mehr gebraucht.<br>
-✔ Sein 5V- und GND-Anschluss entfällt (nur noch falls das PCM5102A-Board 5V-VIN hat, diese 5V stattdessen dorthin geben).<br>
+✔ Sein 5V- und GND-Anschluss entfällt — die 5V gehst du stattdessen an das PCM5102A-Modul (VCC/VIN, verträgt 3–5V).<br>
 ✔ Der „Gain“-Wide-Standwiderstand (300 Ω) entfällt — den regelt jetzt die Endstufe der Anlage.<br>
 ✔ GPIO21 ist <b>nicht mehr Pflicht</b>: Wenn Du den blauen Draht zum XSMT nicht lötest, XSMT am Modul einfach auf 3,3V legen. Dann muss in der YAML der <code>amplifier_switch</code> + seine 3 Referenzen entfernt werden (steht als Kommentar in der Datei).
 </div>
 
 <div class="warn"><b>Audio-Ausgang:</b> LOUT/ROUT liefern ca. 2 V Line-Pegel → ideal für <b>Line-In der Stereo-Anlage</b> und <b>aktive Lautsprecher</b>. <b>Kopfhörer</b> mit ≥ 50 Ω gehen direkt; niederohmige Kopfhörer (&lt; 32 Ω) werden nur leise — dann kleine Kopfhörer-Stufe nachschalten.</div>
 
-<div class="info"><b>Löt-Reihenfolge-Tipp:</b> 1) GND everywhere zuerst (gemeinsame Masse ist Pflicht!), 2) 3,3V/VIN, 3) BCK/LRCK/DIN, 4) SCK→GND, 5) erst dann einschalten. Vor dem ersten Power-On alle Leitungen gegen das Schema abchecken — besonders 3,3V ↔ 5V Verwechslung!</div>
+<div class="info"><b>Löt-Reihenfolge-Tipp:</b> 1) GND everywhere zuerst (gemeinsame Masse ist Pflicht!), 2) VCC/VIN (3–5V), 3) BCK/LRCK/DIN, 4) SCK→GND, 5) erst dann einschalten. Vor dem ersten Power-On alle Leitungen gegen das Schema abchecken — besonders 3,3V ↔ 5V Verwechslung!</div>
 
 </body>
 </html>
