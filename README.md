@@ -111,6 +111,7 @@ Wähle die passende Version für deine Hardware:
 ### 2. Firmware new PinOut Version (YAML Dateien)
 **(Achtung - Bitte nur noch die Neue Version verwenden !!!)**
 * 📥 [**New PinOut Version - Universal Version**](firmware/new/) – Optimiert für alle S3 Module.
+* 📥 [**Universal 1.2 – PCM5102A Line-Out Variante**](firmware/new/GGFW-ESP32S3-VAxx_Universal_1.2_PCM5102A.yaml) – Neue Hardware-Version mit Line-Out (PCM5102A statt MAX98357A) – [🔌 Pin-Layout & Verdrahtungsplan](https://gigagremlin.github.io/esp32-voice-assistant-4-home-assistant/PinLayout_PCM5102A_GGFW-VAxx_1.2.html)
   
 **Aber was, wenn ich kein Radar-Modul will ??!**
 
