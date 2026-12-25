@@ -80,9 +80,10 @@ verstehe ich jetzt auch die Probleme, die einige von Euch beim Nachbau hatten.
 
 <div align="center">
   <a href="https://gigagremlin.github.io/esp32-voice-assistant-4-home-assistant/PinLayout_PCM5102A_GGFW-VAxx_1.2.html">
-    📄 <b>Pin-Layout &amp; Verdrahtungsplan — Neue Hardware-Variante mit PCM5102A (Line-Out)</b>
+    <img src="https://img.shields.io/badge/NEU%21-Neue%20Hardware--Version%20mit%20Line--Out-c3002f?style=for-the-badge&labelColor=ffb300" alt="NEU! Neue Hardware-Version mit Line-Out">
   </a>
-  <p>🔊 <i>Ergänzung zur Pro-Version: Komplette Anleitung für den Umstieg vom MAX98357A auf den PCM5102A — klicken für die Seite</i></p>
+  <p>📄 <a href="https://gigagremlin.github.io/esp32-voice-assistant-4-home-assistant/PinLayout_PCM5102A_GGFW-VAxx_1.2.html"><b>Pin-Layout &amp; Verdrahtungsplan — Komplette Anleitung</b></a></p>
+  <p>🔊 <i>Ergänzung zur Pro-Version: Der Umstieg vom MAX98357A auf den PCM5102A (Line-Out) — Verdrahtungsplan, Lötpunkte, was entfällt &amp; was neu gelötet werden muss</i></p>
 </div>
 
 ---
