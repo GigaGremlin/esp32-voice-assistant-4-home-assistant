@@ -76,6 +76,17 @@ verstehe ich jetzt auch die Probleme, die einige von Euch beim Nachbau hatten.
 
 ---
 
+# 🔌 Pin-Layout: PCM5102A-LineOut-Variante (GGFW-VAxx 1.2)
+
+<div align="center">
+  <a href="https://gigagremlin.github.io/esp32-voice-assistant-4-home-assistant/PinLayout_PCM5102A_GGFW-VAxx_1.2.html">
+    📄 <b>Pin-Layout &amp; Verdrahtungsplan — Neue Hardware-Variante mit PCM5102A (Line-Out)</b>
+  </a>
+  <p>🔊 <i>Ergänzung zur Pro-Version: Komplette Anleitung für den Umstieg vom MAX98357A auf den PCM5102A — klicken für die Seite</i></p>
+</div>
+
+---
+
 # YouTube: ESP32 S3 Voice Assistant Pro
 
 <div align="center">
