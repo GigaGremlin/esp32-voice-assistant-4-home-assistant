@@ -13,7 +13,7 @@
   👉 https://gigagremlin.github.io/esp32-voice-assistant-4-home-assistant/GGFW_Generator_Web.html
 - **Eigene WakeWords** — `hey_charlie`, `hey_mcfly`, `hey_brainbug` und `hey_bigbrother`:
   JSON-Manifest + TFLITE-Modell liegen im Ordner [WakeWord/](./WakeWord) (je Unterverzeichnis),
-  auf der Generator-Seite可直接 verlinkt (Download-Buttons) und in der GUI auswählbar.
+  auf der Generator-Seite direkt verlinkt (Download-Buttons) und in der GUI auswählbar.
 - **Desktop-GUI** (EXE): unter [gui-tool/](./gui-tool)
 
 **Web firmware generator** (runs in the browser) and custom **wake words** (`hey_charlie`, `hey_mcfly`,
