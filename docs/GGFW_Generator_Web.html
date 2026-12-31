@@ -381,7 +381,7 @@ const INFO = {
   chips: ["Modulanzahl", "MAX7219-Module in Reihe (1-12, Standard 4, Pfeile hoch/runter).\nFeld erst bei MAX7219 = Ja aktiv."],
   clock: ["Uhrzeit/Datum auf der Matrix", "Zeigt bei leerer Nachricht im Wechsel die Uhrzeit (HH:MM)\nbzw. das Datum (TT.MM.JJ), je 4 s, mittig (SNTP Europe/Berlin).\n\nBei NEIN: Display bleibt bei leerer Nachricht leer\n(nur Laufschrift-Nachrichten aus HA).\n\nNur wirksam bei MAX7219 = Ja."],
   wakeloc: ["WakeWord engine location", "On device = WakeWord-Erkennung auf dem ESP32 (micro_wake_word).\nIn Home Assistant = Audio-Stream zu HA, Erkennung in HA.\nWird als Voreinstellung in die FW geschrieben; in HA zusaetzlich\nper Select-Einstellung 'WakeWord engine location' umschaltbar."],
-  wwcustom: ["Eigene WakeWords (Custom)", "hey_charlie, hey_mcfly, hey_brainbug und hey_bigbrother sind KEINE\nESPHome-integrierten WakeWords, sondern eigene, trainierte Modelle.\n\nVor der Verwendung:\n1. Dateien im Bereich 'Eigene WakeWord-Dateien (Download)' holen\n   (JSON-Manifest + TFLITE-Modell).\n2. Nach /config/wakewords/ kopieren, d.h. in den ESPHome-Ordner:\n   ../wakewords/hey_charlie.json bzw. hey_charlie.tflite usw.\n\nDie Firmware referenziert die Modelle ueber das JSON-Manifest;\nfehlen die Dateien, schlägt Kompilieren/Flashen fehl."],
+  wwcustom: ["Eigene WakeWords (Custom)", "hey_charlie, hey_mcfly, hey_brainbug und hey_bigbrother sind KEINE\nESPHome-integrierten WakeWords, sondern eigene, trainierte Modelle.\n\nVor der Verwendung:\n1. ZIP im Bereich 'Eigene WakeWord-Dateien (Download)' holen (JSON-Manifest + TFLITE-Modell).\n2. Entpacken und nach /config/wakewords/ kopieren, d.h. in den ESPHome-Ordner:\n   ../wakewords/hey_charlie.json bzw. hey_charlie.tflite usw.\n\nDie Firmware referenziert die Modelle ueber das JSON-Manifest;\nfehlen die Dateien, schlägt Kompilieren/Flashen fehl."],
   psrammode: ["PSRAM Modus", "Octal = Höhere Bandbreite für PSRAM auf ESP32-S3 N16R8.\nQuad = Für kleinere Boards mit Quad-PSRAM."],
   psramspeed: ["PSRAM Speed", "80MHz bietet maximalen Durchsatz für Voice Assistant & Audio streaming.\n40MHz wählen, falls Stabilitätsprobleme auftreten."],
   speaker: ["Speaker Buffer Duration", "Puffergröße für den I2S Lautsprecher. 1000ms verhindert Stottern bei Ansagen."],
@@ -391,7 +391,7 @@ const INFO = {
   leds: ["Anzahl LEDs", "Anzahl der adressierbaren SK6812/WS2812 LEDs auf GPIO18."],
   delay: ["Klingel-Timer", "Dauer in Sekunden, wie lange das Alarmsignal bei Auslösung wiedergegeben wird, ist abhängig von der Dateilänge."],
   help: ["GigaGremlin Info (Ver 2.0 Web)",
-    "1. Das Tool passt Variablen in 'substitutions:' an.\n2. Ziel IP-Adresse: mit 192.168.0.2 vorbelegt.\n   Feld leeren -> DHCP.\n3. Radar/MAX7219/Audio/WakeWords steuern die Block-Marker\n   in der Universal-Datei (Universal 2.0).\n4. [?] Buttons fuer Detail-Erlaeuterungen.\n\nNEU in Ver 2.0:\n- Audio-Modul: MAX98357A (Verstaerker, Standard) oder PCM5102A\n  (Line-Out). PCM5102A-Hinweis: SCK-Pin auf GND (kein MCLK)!\n- MAX7219 LED-Matrix (Ja/Nein, Standard NEIN) + Modulanzahl\n  in Reihe (1-12, Standard 4). Bei JA: Laufschrift + Uhrzeit/Datum.\n  Font-Datei '5x8.bdf' muss im ESPHome-Ordner liegen!\n- Uhrzeit/Datum auf der Matrix separat Ja/Nein (Standard JA).\n- WakeWords per Checkbox (Standard: okay_nabu).\n  ACHTUNG: bei MAX7219 = JA ist nur EIN WakeWord erlaubt.\n  Eigene WakeWords werden als '../wakewords/xxx.json'\n  referenziert - die Dateien (JSON + TFLITE) gibt es unten im Download-Bereich; vor dem Flashen nach /config/wakewords/ (= ../wakewords/ im ESPHome-Projekt) kopieren!\n\nPinout:\nMAX98357A: GPIO5=BCLK(rot), GPIO6=LRC(weiss), GPIO7=DIN(gruen),\n           GPIO21=SD(blau), Vin=5V\nPCM5102A:  GPIO5=BCK, GPIO6=LRCK, GPIO7=DIN, GPIO21=XSMT(opt.),\n           SCK -> GND !!!\nINMP441:   GPIO1=SCK, GPIO2=WS, GPIO8=SD, VDD=3,3V\nLD2410:    GPIO43=TX->RX, GPIO44=RX->TX, GPIO42=OUT, 5V/GND\nMAX7219:   GPIO15=CLK, GPIO16=DIN, GPIO17=CS (Module in Reihe)\nLED:       GPIO18 (SK6812) | Button: GPIO20 | Onboard: GPIO48"]
+    "1. Das Tool passt Variablen in 'substitutions:' an.\n2. Ziel IP-Adresse: mit 192.168.0.2 vorbelegt.\n   Feld leeren -> DHCP.\n3. Radar/MAX7219/Audio/WakeWords steuern die Block-Marker\n   in der Universal-Datei (Universal 2.0).\n4. [?] Buttons fuer Detail-Erlaeuterungen.\n\nNEU in Ver 2.0:\n- Audio-Modul: MAX98357A (Verstaerker, Standard) oder PCM5102A\n  (Line-Out). PCM5102A-Hinweis: SCK-Pin auf GND (kein MCLK)!\n- MAX7219 LED-Matrix (Ja/Nein, Standard NEIN) + Modulanzahl\n  in Reihe (1-12, Standard 4). Bei JA: Laufschrift + Uhrzeit/Datum.\n  Font-Datei '5x8.bdf' muss im ESPHome-Ordner liegen!\n- Uhrzeit/Datum auf der Matrix separat Ja/Nein (Standard JA).\n- WakeWords per Checkbox (Standard: okay_nabu).\n  ACHTUNG: bei MAX7219 = JA ist nur EIN WakeWord erlaubt.\n  Eigene WakeWords werden als '../wakewords/xxx.json'\n  referenziert - das Modell-ZIP (JSON + TFLITE) gibt es unten im Download-Bereich; vor dem Flashen entpacken und nach /config/wakewords/ (= ../wakewords/ im ESPHome-Projekt) kopieren!\n\nPinout:\nMAX98357A: GPIO5=BCLK(rot), GPIO6=LRC(weiss), GPIO7=DIN(gruen),\n           GPIO21=SD(blau), Vin=5V\nPCM5102A:  GPIO5=BCK, GPIO6=LRCK, GPIO7=DIN, GPIO21=XSMT(opt.),\n           SCK -> GND !!!\nINMP441:   GPIO1=SCK, GPIO2=WS, GPIO8=SD, VDD=3,3V\nLD2410:    GPIO43=TX->RX, GPIO44=RX->TX, GPIO42=OUT, 5V/GND\nMAX7219:   GPIO15=CLK, GPIO16=DIN, GPIO17=CS (Module in Reihe)\nLED:       GPIO18 (SK6812) | Button: GPIO20 | Onboard: GPIO48"]
 };
 
 function showModal(title, text, pre){
@@ -528,33 +528,18 @@ grMatrix.items.forEach(i => { i.inp.addEventListener("change", onMatrixChange); 
 // ---- Eigene WakeWord-Dateien: Download-Bereich ----
 const WW_RAW = "https://raw.githubusercontent.com/GigaGremlin/esp32-voice-assistant-4-home-assistant/main/WakeWord/";
 const wwDl = document.getElementById("wwDl");
-function downloadB64(b64, filename, mime){
-  const bin = atob(b64);
-  const arr = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
-  const blob = new Blob([arr], { type: mime });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
-}
 for (const key of WW_OWN){
   const row = document.createElement("div");
   row.className = "row2";
   const name = document.createElement("span");
   name.className = "txt"; name.textContent = key;
-  const bj = document.createElement("button");
-  bj.className = "dl-btn"; bj.textContent = "JSON";
-  bj.onclick = () => window.open(WW_RAW + key + "/" + key + ".json", "_blank");
-  const bt = document.createElement("button");
-  bt.className = "dl-btn"; bt.textContent = "TFLITE";
-  bt.onclick = () => window.open(WW_RAW + key + "/" + key + ".tflite", "_blank");
+  const bz = document.createElement("button");
+  bz.className = "dl-btn"; bz.textContent = "ZIP";
+  bz.onclick = () => window.open(WW_RAW + key + "/" + key + ".zip", "_blank");
   const hint = document.createElement("span");
   hint.className = "hint";
-  hint.textContent = "→ /config/wakewords/" + key + ".json + ." + key + ".tflite";
-  row.append(name, bj, bt, hint);
+  hint.textContent = "→ ZIP entpacken: " + key + ".json + " + key + ".tflite → /config/wakewords/";
+  row.append(name, bz, hint);
   wwDl.appendChild(row);
 }
 
