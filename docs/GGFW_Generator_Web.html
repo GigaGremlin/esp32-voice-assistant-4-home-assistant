@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GigaGremlin's - New ESP-FW-GUI Web Ver 2.0</title>
+<style>
+  :root{
+    --bg:#2b2b2b; --header:#1e1e1e; --active-bg:#f0f0f0; --active-fg:#111111;
+    --inactive-bg:#333333; --inactive-fg:#e0e0e0; --green:#00ff00;
+    --light-fg:#f0f0f0; --violett:#a020f0; --pale-blue:#a8d8ea;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--light-fg);
+       font-family:"Segoe UI",system-ui,sans-serif;}
+  header{background:var(--header);padding:16px 25px;display:flex;
+         align-items:center;justify-content:space-between;}
+  header h1{margin:0;font-size:21px;color:var(--green);font-weight:700;}
+  .help-btn{background:#333;color:#fff;border:0;font-weight:700;font-size:15px;
+            width:34px;height:30px;cursor:pointer;border-radius:3px;}
+  main{max-width:860px;margin:0 auto;padding:15px 25px 30px;}
+  .topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:6px;}
+  .basis{font-size:14px;color:var(--light-fg);}
+  .basis b{color:var(--green);}
+  .gen-btn{background:#008000;color:#fff;border:0;font-size:16px;font-weight:700;
+           padding:14px 26px;cursor:pointer;border-radius:4px;line-height:1.3;}
+  .gen-btn:hover{background:#00aa00;}
+  .row{display:grid;grid-template-columns:225px 1fr 34px;align-items:center;
+       margin:9px 0;column-gap:12px;}
+  .rl{color:var(--green);font-weight:700;font-size:14.5px;}
+  .q{background:#444;color:var(--green);border:0;font-weight:700;font-size:12px;
+     width:26px;height:24px;cursor:pointer;border-radius:3px;}
+  hr.sep{border:0;border-top:1px solid #444;margin:14px 0;}
+  input[type=text],input[type=number],select{
+    font-family:Consolas,monospace;font-size:14px;background:var(--active-bg);
+    color:var(--active-fg);border:1px solid #555;border-radius:3px;padding:5px 8px;}
+  input[type=number]{width:70px;text-align:center;}
+  select{font-family:"Segoe UI";min-width:170px;}
+  input:disabled{background:var(--inactive-bg);color:var(--inactive-fg);}
+  /* Radio-Buttons: Punkt violett (gewaehlt) / blass-blau (ungewaehlt) */
+  .radios{display:flex;gap:22px;flex-wrap:wrap;align-items:center;}
+  .rb{display:inline-flex;align-items:center;gap:8px;cursor:pointer;user-select:none;}
+  .rb input{display:none;}
+  .rb .dot{width:17px;height:17px;border-radius:50%;background:var(--pale-blue);
+           flex:0 0 auto;transition:background .1s;}
+  .rb .txt{font-size:14px;color:var(--light-fg);}
+  .rb.sel .dot{background:var(--violett);}
+  .rb.sel .txt{color:var(--green);font-weight:700;}
+  .radios.inactive .rb{cursor:default;}
+  .radios.inactive .rb .dot{background:var(--bg);}
+  .radios.inactive .rb .txt{color:var(--inactive-fg);font-weight:400;}
+  /* Checkboxen: Box violett (checked) / blass-blau (unchecked) */
+  .cbwrap{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;margin:4px 0 4px 0;}
+  .cb{display:inline-flex;align-items:center;gap:8px;cursor:pointer;user-select:none;}
+  .cb input{display:none;}
+  .cbitem input{display:none;}   /* native Checkbox unsichtbar (Input sitzt ausserhalb .cb) */
+  .cb .box{width:17px;height:17px;background:var(--pale-blue);border-radius:3px;flex:0 0 auto;}
+  .cb .txt{font-size:14px;color:var(--light-fg);}
+  .cb.checked .box{background:var(--violett);}
+  .cb.checked .txt{color:var(--green);font-weight:700;}
+  .cbitem{display:block;}
+  /* Zwei-Spalten-Trennung: HA-WakeWords | eigene WakeWords */
+  .wwsplit{display:grid;grid-template-columns:1fr 1px 1fr;gap:0 22px;margin:6px 0 2px;}
+  .wwcol .cb{display:flex;margin:3px 0;}
+  .wwhead{color:var(--green);font-weight:700;font-size:13px;margin-bottom:5px;}
+  .wwdivider{background:#555;width:2px;}
+  .row2{display:flex;align-items:center;gap:10px;margin:5px 0;flex-wrap:wrap;}
+  .row2 .txt{font-size:14px;color:var(--light-fg);min-width:105px;}
+  .dl-btn{background:#444;color:var(--pale-blue);border:0;padding:5px 12px;
+          font-size:12.5px;cursor:pointer;border-radius:3px;font-weight:700;}
+  .dl-btn:hover{background:#555;}
+  .ww-label{color:var(--green);font-weight:700;font-size:14.5px;margin:10px 0 4px;}
+  /* Modal */
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;
+           align-items:center;justify-content:center;z-index:50;padding:20px;}
+  .overlay.open{display:flex;}
+  .modal{background:#2b2b2b;border:1px solid #555;border-radius:6px;max-width:760px;
+         width:100%;max-height:85vh;display:flex;flex-direction:column;}
+  .modal h2{margin:0;padding:12px 18px;background:#1e1e1e;color:var(--green);
+            font-size:16px;border-radius:6px 6px 0 0;}
+  .modal .body{padding:14px 18px;overflow:auto;white-space:pre-wrap;
+               font-size:13.5px;color:var(--light-fg);}
+  .modal pre{margin:0;font-family:Consolas,monospace;font-size:12px;color:#d8f8d8;}
+  .modal .foot{padding:10px 18px;text-align:right;border-top:1px solid #444;}
+  .modal .foot button{background:#008000;color:#fff;border:0;padding:7px 20px;
+                      font-weight:700;cursor:pointer;border-radius:3px;}
+  footer{text-align:center;color:#666;font-size:12px;padding:10px 0 18px;}
+  .hint{font-size:12.5px;color:#9a9a9a;margin-top:2px;}
+</style>
+</head>
+<body>
+<header>
+  <h1>GigaGremlin - SmartHome 2026</h1>
+  <button class="help-btn" id="helpBtn" title="Hilfe">?</button>
+</header>
+
+<main>
+  <div class="topbar">
+    <div class="basis">Firmware-Basis: <b>GGFW-ESP32S3-VAxx_Universal_2.0</b>
+      <div class="hint">Eingaben &rarr; YAML wird im Browser erzeugt und als Download angeboten.</div>
+    </div>
+    <button class="gen-btn" id="genBtn">YAML<br>GENERIEREN</button>
+  </div>
+
+  <div class="row">
+    <span class="rl">Geräte-Kennung:</span>
+    <span><input type="text" id="inName" value="ESP32S3-VA01" size="30"></span>
+    <button class="q" data-info="name">?</button>
+  </div>
+  <div class="row">
+    <span class="rl">Ziel IP-Adresse:</span>
+    <span><input type="text" id="inIp" value="192.168.0.2" size="20"></span>
+    <button class="q" data-info="ip">?</button>
+  </div>
+
+  <hr class="sep">
+
+  <div class="row">
+    <span class="rl">Audio-Modul:</span>
+    <span class="radios" id="grAudio"></span>
+    <button class="q" data-info="audio">?</button>
+  </div>
+  <div class="row">
+    <span class="rl">Radar-Modul:</span>
+    <span class="radios" id="grRadar"></span>
+    <button class="q" data-info="radar">?</button>
+  </div>
+  <div class="row">
+    <span class="rl">MAX7219 LED-Matrix:</span>
+    <span class="radios" id="grMatrix"></span>
+    <button class="q" data-info="matrix">?</button>
+  </div>
+  <div class="row">
+    <span class="rl">Modulanzahl (in Reihe):</span>
+    <span><input type="number" id="inChips" min="1" max="12" step="1" value="4" disabled></span>
+    <button class="q" data-info="chips">?</button>
+  </div>
+  <div class="row">
+    <span class="rl">Uhrzeit/Datum aktiv:</span>
+    <span class="radios inactive" id="grClock"></span>
+    <button class="q" data-info="clock">?</button>
+  </div>
+
+  <hr class="sep">
+
+  <div class="ww-label">WakeWords (bei MAX7219 = Ja nur eines):</div>
+  <div class="wwsplit">
+    <div class="wwcol">
+      <div class="wwhead">HA WakeWords (integriert)</div>
+      <div id="wwHa"></div>
+    </div>
+    <div class="wwdivider"></div>
+    <div class="wwcol">
+      <div class="wwhead">Eigene WakeWords (Custom)
+        <button class="q" data-info="wwcustom" title="Info eigene WakeWords">?</button>
+      </div>
+      <div id="wwOwn"></div>
+    </div>
+  </div>
+  <div class="hint">Eigene WakeWords: Dateien unten im Bereich &bdquo;Eigene WakeWord-Dateien&ldquo;
+    herunterladen und im ESPHome-Ordner /config/wakewords/ installieren
+    (FW referenziert sie als ../wakewords/&lt;name&gt;.json).</div>
+  <div class="ww-label" style="margin-top:14px;">Eigene WakeWord-Dateien (Download):</div>
+  <div id="wwDl"></div>
+  <div class="row">
+    <span class="rl">WakeWord engine location:</span>
+    <span class="radios" id="grWakeLoc"></span>
+    <button class="q" data-info="wakeloc">?</button>
+  </div>
+
+  <hr class="sep">
+
+  <div class="row">
+    <span class="rl">PSRAM Modus:</span>
+    <span class="radios" id="grPsramMode"></span>
+    <button class="q" data-info="psrammode">?</button>
+  </div>
+  <div class="row">
+    <span class="rl">PSRAM Speed:</span>
+    <span class="radios" id="grPsramSpeed"></span>
+    <button class="q" data-info="psramspeed">?</button>
+  </div>
+  <div class="row">
+    <span class="rl">Speaker Buffer:</span>
+    <span class="radios" id="grSpeaker"></span>
+    <button class="q" data-info="speaker">?</button>
+  </div>
+  <div class="row">
+    <span class="rl">Media Player Buffer:</span>
+    <span><select id="selMedia">
+      <option>524288</option><option>262144</option>
+      <option>1048576</option><option>2000000</option>
+    </select></span>
+    <button class="q" data-info="media">?</button>
+  </div>
+  <div class="row">
+    <span class="rl">Initial Volume:</span>
+    <span><select id="selVolume">
+      <option>90%</option><option>100%</option><option>85%</option>
+      <option>80%</option><option>75%</option><option>50%</option>
+    </select></span>
+    <button class="q" data-info="volume">?</button>
+  </div>
+  <div class="row">
+    <span class="rl">Audio Datei (.wav):</span>
+    <span><input type="text" id="inSound" value="gg_alarm.wav" size="24"></span>
+    <button class="q" data-info="sound">?</button>
+  </div>
+  <div class="row">
+    <span class="rl">Anzahl LEDs (1-999):</span>
+    <span><input type="text" id="inLeds" value="1" size="10"></span>
+    <button class="q" data-info="leds">?</button>
+  </div>
+  <div class="row">
+    <span class="rl">Alarm-Timer (Sek.):</span>
+    <span><input type="text" id="inDelay" value="12" size="10"></span>
+    <button class="q" data-info="delay">?</button>
+  </div>
+
+  <div class="row" style="margin-top:16px;">
+    <span></span>
+    <span><button class="gen-btn" id="previewBtn"
+      style="background:#444;font-size:13px;padding:8px 16px;">YAML-Vorschau (ohne Download)</button></span>
+    <span></span>
+  </div>
+</main>
+
+<footer>© 2026 GGFW by GigaGremlin | All Rights Reserved</footer>
+
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <h2 id="modalTitle">Info</h2>
+    <div class="body" id="modalBody"></div>
+    <div class="foot"><button id="modalClose">OK</button></div>
+  </div>
+</div>
+
+<script id="template-data" type="application/json">"# ============================================================================\n#  GGFW-ESP32S3-VAxx_Universal_2.0\n# ----------------------------------------------------------------------------\n#  Vereint Universal_1.1 mit den neuen Funktionen der V5.2:\n#    - 16MB Flash (N16R8) -> grosse App-Slots fuer OTA\n#    - V5-LED-Logik: Zustand \"Warten auf Antwort\" (Bernstein),\n#      \"Keine Antwort\"-Watchdog (Rot blinken), reset_led ueberspringt\n#      solange der Voice-Assistent laeuft\n#    - V5.2 Wake-Word-FIX: task_core: 0 (Inferenz verhungert auf Core 1!)\n#      + ring_buffer_duration: 500ms\n#    - MAX7219 Dot-Matrix (optional): Laufschrift + Uhrzeit/Datum (SNTP)\n#    - Audio-Ausgang wahlbar: MAX98357A (Verstaerker) oder PCM5102A (Line-Out)\n# ----------------------------------------------------------------------------\n#  Die ESPhome_GUI steuert die Blöcke ueber die BEGIN/END-Marker:\n#    RADAR_BLOCK | MAX7219_BLOCK | AUDIO_MAX98357 | AUDIO_PCM5102A\n#    WAKEWORD_MODELS (wird von der GUI befuellt)\n# ============================================================================\n# ESP32-S3 DevKitC-1 Pinout für GG-Voice Assistant\n################################################################\n# BEGIN_AUDIO_MAX98357\n# Lautsprecher (MAX98357A - Verstärker mit integriertem Amp)\n# GPIO5  -> MAX98357A (BCLK) -> rot\n# GPIO6  -> MAX98357A (LRC)  -> Weiss\n# GPIO7  -> MAX98357A (DIN)  -> grün\n# GPIO21 -> MAX98357A (SD)   -> blau   (HIGH = Ton, LOW = stumm)\n# MAX98357A Vin -> 5Volt -> rot | GND -> schwarz\n# Gain-Fliege: 300 Ohm to GND = 12dB (open = 9dB)\n# END_AUDIO_MAX98357\n################################################################\n# BEGIN_AUDIO_PCM5102A\n# Lautsprecher (PCM5102A - reiner I2S-DAC, Line-Out, KEIN Verstärker!)\n# GPIO5  -> PCM5102A (BCK)        -> rot\n# GPIO6  -> PCM5102A (LRCK/FS)    -> Weiss\n# GPIO7  -> PCM5102A (DIN)        -> grün\n# GPIO21 -> PCM5102A (XSMT/Mute)  -> blau (optional; HIGH = ton, LOW = stumm)\n# PCM5102A SCK -> GND !!!  (Betrieb OHNE MCLK, interner PLL - so machen\n#                            es auch die gängigen Boards)\n# PCM5102A FMT-Pins -> gemäß Board-Beschaltung für 32-Bit-I2S\n# PCM5102A VCC -> 3,3-5Volt -> rot | GND -> schwarz\n# PCM5102A LOUT/ROUT -> Line-Out / Kopfhörer / Aktivboxen / Endstufe\n# HINWEIS: XSMT (GPIO21) nicht verdrahtet (fest auf 3,3V)?\n#          Dann amplifier_switch (switch + Referenzen) entfernen!\n# END_AUDIO_PCM5102A\n################################################################\n# Mikrofon (INMP441)\n# GPIO1 -> SCK -> rot | GPIO2 -> WS -> Weiss | GPIO8 -> SD -> grün\n# INMP441 VDD -> 3,3Volt !!! -> rot | GND -> schwarz | L/R -> GND\n################################################################\n# BEGIN_RADAR_BLOCK\n# LD2410 Radar (Anwesenheit & Bewegung)\n# GPIO43 -> TX des ESP32-S3  -> ROT  -> RX des LD2410\n# GPIO44 -> RX des ESP32-S3  -> GRUEN -> TX des LD2410\n# GPIO42 -> OUT-Pin des LD2410 -> Weiss\n# 5Volt des LD2410 -> rot | GND des LD2410 -> schwarz\n# END_RADAR_BLOCK\n################################################################\n# BEGIN_MAX7219_BLOCK\n# MAX7219 Dot-Matrix (Laufschrift + Uhrzeit) - N x 8x8 Module in Reihe\n# GPIO15 -> CLK der Matrix-Kette (parallel an alle Module) -> rot\n# GPIO16 -> DIN der Matrix-Kette (MOSI, Module in Reihe)   -> grün\n# GPIO17 -> CS  der Matrix-Kette (parallel an alle Module) -> Weiss\n# Kettung: ESP-DIN -> Modul1 DIN, Modul1 DOUT -> Modul2 DIN, ...\n# VCC 5V <- CH224K-Rail direkt an die Module (nicht ueber den ESP)\n# GND: gemeinsamer Sternpunkt ESP <-> CH224K <-> Module!\n# 3,3V-Logik an 5V-MAX7219 ist unbedenklich (TTL-Inputs).\n# Benoetigt die Font-Datei \"5x8.bdf\" im selben Ordner wie diese YAML!\n# END_MAX7219_BLOCK\n################################################################\n# GPIO18 -> ext. LED (SK6812) -> grün | 5Volt -> rot | GND -> Weiss\n# GPIO20 -> Button -> rot | GND -> schwarz\n# GPIO48 -> Onboard-LED (wird beim Boot ausgeschaltet)\n################################################################\n\nsubstitutions:\n  name: esp32s3-va00            # Beispiel - Name !!!\n  friendly_name: ESP32S3-VA00   # Beispiel - Friendly Name !!!\n  psram_mode: \"octal\"           # octal / quad\n  psram_speed: \"80MHz\"          # 80MHz / 40MHz\n  speaker_buffer_duration: \"1000ms\" # 1000ms / 500ms\n  media_player_buffer_size: \"524288\" # 524288, 262144, 1048576, 2000000\n  media_player_volume_initial: \"90%\" # 90%, 100%, 85%, etc.\n  alarm_sound_file: \"gg_alarm.wav\"   # Alarm-Datei\n  num_leds: \"1\"                 # LED-Anzahl\n  timer_delay: \"12s\"         # Timer Klingelzeit\n  matrix_num_chips: \"4\"      # MAX7219: Anzahl Module in Reihe (nur bei Matrix aktiv)\n  matrix_show_clock: \"true\"  # MAX7219: Uhrzeit/Datum anzeigen (true/false)\n  wakeword_engine_location: \"On device\"  # WakeWord-Engine: \"On device\" / \"In Home Assistant\"\n\nesphome:\n  name: ${name}\n  name_add_mac_suffix: false\n  friendly_name: ${friendly_name}\n  min_version: 2025.5.0\n  on_boot:\n    priority: -100.0  # <--- Ganz spät ausführen, wenn alles andere stabil steht!\n    then:\n      - output.turn_off: onboard_led_off_output # Schaltet den Output an GPIO48 aus\n      # Sound 1 nach der Initialisierung\n      - delay: 10s   # Mehr Zeit geben\n      - media_player.speaker.play_on_device_media_file:\n          id: echo_media_player\n          media_file: init_sound_file # Verwendet die neue, stumme Initialisierung\n          announcement: true\n      # Sound 2 nach erfolgreichem Bootvorgang\n      - delay: 18s # Gibt dem System Zeit zum Starten bevor es die Datei abspielt\n      - media_player.speaker.play_on_device_media_file:\n          id: echo_media_player\n          media_file: boot_sound_wave_file # Verwendet die neue, leisere Startdatei\n          announcement: true          \n\nesp32:\n  board: esp32-s3-devkitc-1\n  flash_size: 16MB   # NEU (V5.2): WROOM-1-N16R8 hat 16MB Flash -> App-Slots automatisch ~7,9MB statt 1,75MB\n  cpu_frequency: 240MHz\n  framework:\n    type: esp-idf\n    sdkconfig_options:\n      CONFIG_IDF_TARGET_ESP32S3: y\n      CONFIG_ESP_SYSTEM_MEMPROT_FEATURE: y\n      CONFIG_HEAP_TLSF_USE_EXTERNAL_MEM: y\n      CONFIG_HEAP_IRAM_SIZE: \"0x80000\"\n      CONFIG_HEAP_DRAM_SIZE: \"0x200000\"\n      CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240: y\n\npsram:\n  mode: ${psram_mode}   # octal - quad / Standardeinstellung Octal\n  speed: ${psram_speed}  # 40MHZ - 80MHZ (Standardeinstellung 80MHZ ) / 80MHz für höheren Durchsatz bei Audio + WakeWordauf / 40 MHz für bessere Stabilität\n  ignore_not_found: false   # If audio stutters, and your device has PSRAM, add (PSRAM configured with ignore_not_found: false) so that the networking stack uses higher performance optimization settings.\n  \nlogger:\n\napi:\n  encryption:\n    key: !secret esphome_api_encryption_key\n  reboot_timeout: 5min\n\nota:\n  - platform: esphome\n    id: ota_esphome\n  - platform: web_server  # Add this for web-based OTA uploads\n\nwifi:\n  # use_address: 192.168.1.2    # IP ist Optional, nicht entfernen, wenn DHCP bevorzugt wird !\n  ssid: !secret wifi_ssid       # Wifi SSID\n  password: !secret wifi_password     # Wifi Password\n  # post_connect_roaming: false  # To disable\n  power_save_mode: NONE # Verhindert, dass das WLAN-Modul kurz schlafen geht\n\nweb_server:\n  port: 80    # Stellt über die IP eine eigene Website zur Verfügung\n\nimprov_serial:\n\nbutton:\n  - platform: factory_reset\n    id: factory_reset_btn\n    name: Factory reset\n\n# --- AUDIO KERNKOMPONENTEN ---\ni2s_audio:\n  - id: i2s_audio_speaker\n    i2s_lrclk_pin: GPIO6  # LRC/LRCK Pin (MAX98357A: LRC / PCM5102A: LRCK/FS)\n    i2s_bclk_pin: GPIO5   # BCLK/BCK Pin (MAX98357A: BCLK / PCM5102A: BCK)\n\n  - id: i2s_audio_mic\n    i2s_lrclk_pin: GPIO2  # WS Pin für INMP441\n    i2s_bclk_pin: GPIO1   # SCK Pin für INMP441\n\nmicrophone:\n  - platform: i2s_audio\n    id: echo_microphone\n    i2s_audio_id: i2s_audio_mic\n    i2s_din_pin: GPIO8    # SD Pin vom INMP441 - GEÄNDERT!!!#\n    adc_type: external\n    pdm: false\n    sample_rate: 16000    # Standard für Spracherkennung\n    channel: left\n\nspeaker:\n  - platform: i2s_audio\n    id: audio_output_speaker\n    i2s_audio_id: i2s_audio_speaker\n    i2s_dout_pin: GPIO7    # DIN Pin (MAX98357A: DIN / PCM5102A: DIN)\n    dac_type: external     # MAX98357A & PCM5102A sind beide externe Ausgaenge\n    channel: mono\n    buffer_duration: ${speaker_buffer_duration}  # 500ms or 1000ms / Puffer für den I2S-Ausgang / Standardeinstellung 1000ms\n    # WICHTIG (nur PCM5102A, Hardware): PCM5102A SCK-Pin auf GND legen!\n    # Der ESP32-S3 liefert keinen MCLK - der PCM5102A braucht\n    # dann seinen internen PLL (laut Datenblatt so vorgesehen).\n\n# --- MEDIA PLAYER (MA-KOMPATIBILITÄT FIX) ---\nmedia_player:\n  - platform: speaker\n    id: echo_media_player\n    name: ${friendly_name}\n    # WICHTIG für Music Assistant: codec_support_enabled muss TRUE sein\n    # codec_support_enabled: true\n    # Announcement-Format explizit setzen (MA benötigt klare Format-Trennung)\n    announcement_pipeline:\n      speaker: audio_output_speaker\n      format: NONE\n      sample_rate: 16000 # Stellt sicher, dass Ansagen (16kHz) auf 44.1kHz hochgerechnet werden\n    # Puffergröße stabil halten für MA-Streaming\n    buffer_size: ${media_player_buffer_size}  # entspricht 512KB - völlig ausreichend für TTS / 2000000 -> 2MB ist ev. zu groß und verursacht ESP_FAIL / 1048576 -> 1MB Groß genug für Stabilität bei TTS & MP3 / 262144 -> 256KB behebt den \"Media reader encountered an error / Standardeinstellung 524288\n    volume_initial: ${media_player_volume_initial}    # Standardeinstellung 90%\n    volume_min: 0.1        # Feine Lautstärke-Skalierung für leises Hören\n    on_play:               # Optisches Feedback (LED wird grün) bei Musikstart\n      - script.stop: wait_for_response\n      - switch.turn_on: amplifier_switch  # Verstärker lautlos aufwecken (MAX98357A SD / PCM5102A XSMT: HIGH = ton)\n      - light.turn_on:\n          id: led\n          blue: 0%\n          red: 0%\n          green: 100%\n          brightness: 50%\n          effect: none\n    files:\n      - id: timer_finished_wave_file\n        file: ${alarm_sound_file} # Die WAV liegt dafür im ESPHome Ordner\n      - id: init_sound_file       # Eindeutige ID für die Startdatei\n        file: initial.wav         # Stumme Audiodatei bei Initialisierung\n      - id: boot_sound_wave_file  # Eindeutige ID für die Startdatei\n        file: boot.wav            # leise Audiodatei für den Start\n    on_announcement:\n      - script.stop: wait_for_response\n      - switch.turn_on: amplifier_switch  # Auch bei Ansagen aufwecken\n      - if:\n          condition:\n            - microphone.is_capturing:\n          then:\n            - script.execute: stop_wake_word\n      - light.turn_on:\n            id: led\n            blue: 100%\n            red: 0%\n            green: 0%\n            brightness: 80%\n            effect: none\n    on_idle:\n      - script.stop: wait_for_response\n      - switch.turn_off: amplifier_switch # Verstärker sofort schlafen legen (Anti-Plopp)\n      - delay: 200ms # Dem I2S-Treiber Zeit geben, die Pipeline zu schließen\n      - script.execute: start_wake_word\n      - script.execute: reset_led\n\nvoice_assistant:\n  id: va\n  micro_wake_word:\n  microphone:\n    microphone: echo_microphone\n    channels: 0\n    gain_factor: 6  #Wenn das Mikrofon nah am Lautsprecher sitzt oder die Umgebung laut ist, \"clippt\" (verzerrt) das Signal. Versuche es mit 4 oder 6.\n  media_player: echo_media_player\n  noise_suppression_level: 1  # Von 2 auf 1 senken (weniger aggressiv, schont das Wake-Word)\n  auto_gain: 0dBFS    # Auf 0 setzen, da Du bereits einen festen gain_factor von 6 nutzt\n  on_listening:\n    - script.stop: wait_for_response\n    - light.turn_on:\n        id: led\n        blue: 100%\n        red: 0%\n        green: 0%\n        effect: \"Slow Pulse\"\n  on_stt_vad_end:\n    # V5: Deutlicher \"Warten auf Antwort\"-Zustand (Bernstein, dauerhaft) -\n    # klar unterscheidbar vom blauen \"Ich hoere zu\"-Puls.\n    - light.turn_on:\n        id: led\n        red: 100%\n        green: 50%\n        blue: 0%\n        brightness: 100%\n        effect: none\n    # V5: Watchdog - kommt in 7s keine Antwort (TTS), wird \"keine Antwort\"\n    # mit rotem Schnellblinken signalisiert statt dunkel zu bleiben.\n    - script.execute: wait_for_response\n  on_tts_start:\n    - script.stop: wait_for_response\n    - light.turn_on:\n        id: led\n        blue: 100%\n        red: 0%\n        green: 0%\n        brightness: 80%\n        effect: none\n  on_end:\n    - script.stop: wait_for_response\n    - wait_until:\n        condition:\n          not:\n            - media_player.is_announcing: {}\n        timeout: 3s # <--- Von 0.5s - 3s erhöhen\n    - if:\n          condition:\n            - lambda: return id(wake_word_engine_location).current_option() == \"On device\";\n          then:\n            - wait_until:\n              - and:\n                  - not:\n                      voice_assistant.is_running: {}\n                  - not:\n                      speaker.is_playing: {}\n            - lambda: id(va).set_use_wake_word(false);\n            - micro_wake_word.start: {}\n    - script.execute: reset_led\n  on_error:\n    - script.stop: wait_for_response\n    - light.turn_on:\n        id: led\n        red: 100%\n        green: 0%\n        blue: 0%\n        brightness: 80%\n        effect: none\n    - delay: 2s\n    - script.execute: reset_led\n  on_client_connected:\n    - delay: 2s\n    - script.execute: start_wake_word\n  on_client_disconnected:\n    - script.stop: wait_for_response\n    - script.execute: stop_wake_word\n  on_timer_finished:\n    - script.stop: wait_for_response\n    - script.execute: stop_wake_word\n    - wait_until:\n        not:\n          microphone.is_capturing: {}\n    - switch.turn_on: timer_ringing\n    - light.turn_on:\n        id: led\n        red: 0%\n        green: 100%\n        blue: 0%\n        brightness: 80%\n        effect: \"Fast Pulse\"\n    - wait_until:\n        - switch.is_off: timer_ringing\n    - light.turn_off: led\n    - switch.turn_off: timer_ringing\n\nlight:\n  - platform: esp32_rmt_led_strip\n    id: led\n    name: Status LED\n    entity_category: config\n    pin: GPIO18 # <--- Hier ist die Änderung für die externe LED\n    default_transition_length: 0s\n    chipset: SK6812\n    num_leds: ${num_leds}  # hier kann die LED Anzahl verändert werden\n    rgb_order: grb   # hier kann die LED Farbfolge verändert werden\n    effects:\n      - pulse:\n          name: \"Slow Pulse\"\n          transition_length: 250ms\n          update_interval: 250ms\n          min_brightness: 50%\n          max_brightness: 80%\n      - pulse:\n          name: \"Fast Pulse\"\n          transition_length: 100ms\n          update_interval: 100ms\n          min_brightness: 50%\n          max_brightness: 80%\n\noutput:\n  - platform: gpio\n    pin: GPIO48\n    id: onboard_led_off_output\n\nscript:\n  - id: reset_led\n    then:\n      # V5: Solange der Voice-Assistent aktiv ist, die LED in Ruhe lassen.\n      # Sonst schaltet reset_led (ueber on_idle / on_end / use_listen_light)\n      # den Zustand \"Ich hoere zu\" / \"Warten\" / \"Antwort\" nach 3s wieder aus.\n      - if:\n          condition:\n            - voice_assistant.is_running: {}\n          then:\n            - logger.log: \"reset_led: uebersprungen (Voice-Assistent laeuft)\"\n          else:\n            - if:\n                condition:\n                  - lambda: return id(wake_word_engine_location).current_option() == \"On device\";\n                  - switch.is_on: use_listen_light\n                then:\n                  - light.turn_on:\n                      id: led\n                      red: 100%\n                      green: 89%\n                      blue: 71%\n                      brightness: 80%\n                      effect: none\n                  - delay: 3s  # Fügt eine Verzögerung von 3 Sekunden hinzu\n                  - light.turn_off: led # Schaltet die LED nach 3 Sekunden aus\n                else:\n                  - if:\n                      condition:\n                        - lambda: return id(wake_word_engine_location).current_option() != \"On device\";\n                        - switch.is_on: use_listen_light\n                      then:\n                        - light.turn_on:\n                            id: led\n                            red: 0%\n                            green: 100%\n                            blue: 100%\n                            brightness: 80%\n                            effect: none\n                        - delay: 3s  # Fügt eine Verzögerung von 3 Sekunden hinzu\n                        - light.turn_off: led # Schaltet die LED nach 3 Sekunden aus\n                      else:\n                        - light.turn_off: led\n  # V5: \"Keine Antwort\"-Watchdog. Wird bei on_stt_vad_end gestartet.\n  # Kommt innerhalb von 7s keine Antwort (TTS/Lautsprecher),\n  # blinkt die LED rot schnell = \"keine Antwort\" statt Dunkeln.\n  - id: wait_for_response\n    then:\n      - wait_until:\n          condition:\n            - speaker.is_playing: {}\n          timeout: 7s\n      - if:\n          condition:\n            and:\n              - voice_assistant.is_running: {}\n              - not:\n                  speaker.is_playing: {}\n          then:\n            - light.turn_on:\n                id: led\n                red: 100%\n                green: 0%\n                blue: 0%\n                brightness: 100%\n                effect: \"Fast Pulse\"\n  - id: start_wake_word\n    then:\n      - if:\n          condition:\n            and:\n              - not:\n                  - voice_assistant.is_running: {}\n              - lambda: return id(wake_word_engine_location).current_option() == \"On device\";\n          then:\n            - lambda: id(va).set_use_wake_word(false);\n            - micro_wake_word.start: {}\n      - if:\n          condition:\n            and:\n              - not:\n                  - voice_assistant.is_running: {}\n              - lambda: return id(wake_word_engine_location).current_option() == \"In Home Assistant\";\n          then:\n            - lambda: id(va).set_use_wake_word(true);\n            - voice_assistant.start_continuous: {}\n  - id: stop_wake_word\n    then:\n      - if:\n          condition:\n            lambda: return id(wake_word_engine_location).current_option() == \"In Home Assistant\";\n          then:\n            - lambda: id(va).set_use_wake_word(false);\n            - voice_assistant.stop: {}\n      - if:\n          condition:\n            lambda: return id(wake_word_engine_location).current_option() == \"On device\";\n          then:\n            - micro_wake_word.stop: {}\n\nswitch:\n  - platform: gpio\n    pin: GPIO21     # MAX98357A: SD-Pin / PCM5102A: XSMT (Mute)\n                    # HIGH = ton, LOW = stumm (Anti-Plopp)\n    id: amplifier_switch\n    internal: true\n    restore_mode: ALWAYS_OFF\n    \n  - platform: template\n    name: Use listen light\n    id: use_listen_light\n    optimistic: true\n    restore_mode: RESTORE_DEFAULT_ON\n    entity_category: config\n    on_turn_on:\n      - script.execute: reset_led\n    on_turn_off:\n      - script.execute: reset_led\n      \n  - platform: template\n    id: timer_ringing\n    optimistic: true\n    restore_mode: ALWAYS_OFF\n    on_turn_off:\n      - lambda: |-\n          id(echo_media_player)\n            ->make_call()\n            .set_command(media_player::MediaPlayerCommand::MEDIA_PLAYER_COMMAND_REPEAT_OFF)\n            .set_announcement(true)\n            .perform();\n          id(echo_media_player)->set_playlist_delay_ms(speaker::AudioPipelineType::ANNOUNCEMENT, 0);\n      - media_player.stop:\n          announcement: true\n    on_turn_on:\n      - lambda: |-\n          id(echo_media_player)\n            ->make_call()\n            .set_command(media_player::MediaPlayerCommand::MEDIA_PLAYER_COMMAND_REPEAT_ONE)\n            .set_announcement(true)\n            .perform();\n          id(echo_media_player)->set_playlist_delay_ms(speaker::AudioPipelineType::ANNOUNCEMENT, 1000);\n      - media_player.speaker.play_on_device_media_file:\n          media_file: timer_finished_wave_file\n          announcement: true\n      - delay: ${timer_delay}   # Timer Klingelzeit -> - 12 Sekunden (abh. von der Dateilänge) und nicht mehr - delay: 15min !!!\n      - switch.turn_off: timer_ringing\n# BEGIN_RADAR_BLOCK\n  - platform: ld2410 # LD2410 Schalter hierher verschoben\n    ld2410_id: ld2410_sensor\n    engineering_mode:\n      name: \"Engineering Modus\" # Zum Kalibrieren aktivieren, dann wieder deaktivieren\n    bluetooth:\n      name: \"Bluetooth Ein|Aus\" # Bluetooth ein- ausschalten\n# END_RADAR_BLOCK\n\nselect:\n  - platform: template\n    entity_category: config\n    name: \"WakeWord engine location\"\n    id: wake_word_engine_location\n    optimistic: true\n    restore_value: true\n    options:\n      - In Home Assistant\n      - On device\n    initial_option: ${wakeword_engine_location}\n    on_value:\n      - if:\n          condition:\n            lambda: return x == \"In Home Assistant\";\n          then:\n            - micro_wake_word.stop: {}\n            - delay: 500ms\n            - lambda: id(va).set_use_wake_word(true);\n            - voice_assistant.start_continuous: {}\n      - if:\n          condition:\n            lambda: return x == \"On device\";\n          then:\n            - lambda: id(va).set_use_wake_word(false);\n            - voice_assistant.stop: {}\n            - delay: 500ms\n            - micro_wake_word.start: {}\n# BEGIN_RADAR_BLOCK\n  - platform: ld2410\n    ld2410_id: ld2410_sensor\n    distance_resolution:\n      name: \"Distanzauflösung\"\n    baud_rate:\n      name: \"Baudrate\"\n    light_function:\n      name: \"Licht-Funktion\"\n    out_pin_level:\n      name: \"OutPin Zustand\"\n# END_RADAR_BLOCK\n\nmicro_wake_word:\n  # --- FIX 'Not enough free bytes in ring buffer' (V5.2) ---\n  task_core: 0                  # FIX V5.2: Inferenz auf Core 0! Auf Core 1 liegt die busy Main-Loop\n                                # (Display/Radar/Scripts) + Audio-Tasks: Der Inferenz-Task (Prio 3)\n                                # verhungerte dort -> Ring-Buffer lief ~1x/s ueber -> KEIN Wake-Word\n                                # + Task-WDT-Reboots (esphome/esphome#22500: Core 0 laeuft sauber).\n  ring_buffer_duration: 500ms   # Default 120ms (max 1s). Groesserer Puffer schluckt CPU-Spitzen.\n  on_wake_word_detected:\n    - voice_assistant.start:\n        wake_word: !lambda return wake_word;\n  vad:\n  models:\n# BEGIN_WAKEWORD_MODELS\n    - model: okay_nabu\n# END_WAKEWORD_MODELS\n\n# BEGIN_RADAR_BLOCK\n# LD2410 Sensor Integration\nuart:\n  id: ld2410_uart_bus\n  tx_pin: GPIO43 # TX-Pin des ESP32-S3 verbinden mit ROT - RX des LD2410)\n  rx_pin: GPIO44 # RX-Pin des ESP32-S3 verbinden mit GRUEN - TX des LD2410)\n  baud_rate: 256000 # Standard-Baudrate des LD2410\n  parity: NONE\n  stop_bits: 1\n\n# LD2410 RADAR für Anwesenheit & Bewegung\nld2410:\n  id: ld2410_sensor           # Eine eindeutige ID für Ihren LD2410 Sensor\n  uart_id: ld2410_uart_bus    # Verweist auf den oben definierten UART-Bus\n# END_RADAR_BLOCK\n\nbinary_sensor:\n  - platform: gpio\n    pin:\n      number: GPIO20 # Dies ist der BOOT-Button auf den meisten ESP32-S3 Boards\n      mode: INPUT_PULLUP\n      inverted: true\n    name: \"Button\"\n    filters:\n      - delayed_off: 50ms\n      - delayed_on: 50ms\n    on_press:\n      - then:\n          - media_player.toggle:\n              id: echo_media_player\n              announcement: False\n          - voice_assistant.start:\n              silence_detection: True\n    on_release:\n      - then:\n          - voice_assistant.stop: {}\n# BEGIN_RADAR_BLOCK\n  - platform: ld2410\n    ld2410_id: ld2410_sensor\n    has_target:\n      name: \"Anwesenheit\" # Erkennt Anwesenheit (beweglich oder still)\n      filters:\n        - settle: 2000ms # Standardfilter zur Vermeidung von Updates-Flut\n    has_moving_target:\n      name: \"Bewegung\" # Erkennt bewegliches Ziel\n      filters:\n        - settle: 2000ms # Standardfilter zur Vermeidung von Updates-Flut\n    has_still_target:\n      name: \"Stillstand\" # Erkennt stillstehendes Ziel\n      filters:\n        - settle: 2000ms # Standardfilter zur Vermeidung von Updates-Flut\n  - platform: gpio\n    pin: GPIO42 # Der OUT-Pin des LD2410 ist mit GPIO42 verbunden\n    name: \"Anwesenheit via OUT-Pin\" # Ein neuer Sensor für den OUT-Pin\n    device_class: presence\n# END_RADAR_BLOCK\n######################################################\ntext_sensor:\n  # NEU: Die ESPHome GG-Firmware Version des Geräts\n  - platform: template\n    name: \"GG-VAxxUniversal\"\n    id: firmware_ver\n    lambda: 'return {\"Universal-Ver 5.2\"};'\n    icon: mdi:tag-outline\n    on_value:\n      then:\n        - logger.log:\n            format: \"Eingesetzte Version: %s\"\n            args: [ 'x.c_str()' ]\n# BEGIN_RADAR_BLOCK\n  - platform: ld2410\n    ld2410_id: ld2410_sensor\n    version:\n      name: \"LD2410 Firmware Version\" # Firmware-Version des Sensors\n    mac_address:\n      name: \"MAC-Adresse\"   # MAC-Adresse des Sensors\n# END_RADAR_BLOCK\n######################################################\nsensor:\n# BEGIN_RADAR_BLOCK\n  - platform: ld2410\n    ld2410_id: ld2410_sensor\n    moving_distance:\n      name: \"Distanz Bewegung\" # Distanz des bewegten Ziels in cm\n      filters:\n        - throttle_with_priority: 5000ms # Standardfilter zur Vermeidung von Updates-Flut\n    still_distance:\n      name: \"Distanz Stillstand\" # Distanz des stillstehenden Ziels in cm\n      filters:\n        - throttle_with_priority: 5000ms # Standardfilter zur Vermeidung von Updates-Flut\n    moving_energy:\n      name: \"Bewegungsenergie\" # Energielevel für bewegtes Ziel\n      filters:\n        - throttle_with_priority: 10000ms # Standardfilter zur Vermeidung von Updates-Flut\n    still_energy:\n      name: \"Stillstandsenergie\" # Energielevel für stillstehendes Ziel\n      filters:\n        - throttle_with_priority: 10000ms # Standardfilter zur Vermeidung von Updates-Flut\n    detection_distance: # Optional: Gesamtdistanz des Ziels\n      name: \"Gesamtdistanz des Ziels\"\n      filters:\n        - throttle_with_priority: 5000ms # Standardfilter zur Vermeidung von Updates-Flut\n    light: # Optional: Lichtempfindlichkeit (nur im Engineering-Modus verfügbar)\n      name: \"Lichtempfindlichkeit\"\n      filters:\n        - throttle_with_priority: 2000ms # Standardfilter zur Vermeidung von Updates-Flut\n################################# When in engineering mode ##########################################\n    g0:\n      move_energy:\n        name: g0 move energy\n        filters:\n          - throttle_with_priority: 30000ms\n      still_energy:\n        name: g0 still energy\n        filters:\n          - throttle_with_priority: 30000ms\n    g1:\n      move_energy:\n        name: g1 move energy\n        filters:\n          - throttle_with_priority: 30000ms\n      still_energy:\n        name: g1 still energy\n        filters:\n          - throttle_with_priority: 30000ms\n    g2:\n      move_energy:\n        name: g2 move energy\n        filters:\n          - throttle_with_priority: 30000ms\n      still_energy:\n        name: g2 still energy\n        filters:\n          - throttle_with_priority: 30000ms\n    g3:\n      move_energy:\n        name: g3 move energy\n        filters:\n          - throttle_with_priority: 30000ms\n      still_energy:\n        name: g3 still energy\n        filters:\n          - throttle_with_priority: 30000ms\n    g4:\n      move_energy:\n        name: g4 move energy\n        filters:\n          - throttle_with_priority: 30000ms\n      still_energy:\n        name: g4 still energy\n        filters:\n          - throttle_with_priority: 30000ms\n    g5:\n      move_energy:\n        name: g5 move energy\n        filters:\n          - throttle_with_priority: 30000ms\n      still_energy:\n        name: g5 still energy\n        filters:\n          - throttle_with_priority: 30000ms\n    g6:\n      move_energy:\n        name: g6 move energy\n        filters:\n          - throttle_with_priority: 30000ms\n      still_energy:\n        name: g6 still energy\n        filters:\n          - throttle_with_priority: 30000ms\n    g7:\n      move_energy:\n        name: g7 move energy\n        filters:\n          - throttle_with_priority: 30000ms\n      still_energy:\n        name: g7 still energy\n        filters:\n          - throttle_with_priority: 30000ms\n    g8:\n      move_energy:\n        name: g8 move energy\n        filters:\n          - throttle_with_priority: 30000ms\n      still_energy:\n        name: g8 still energy\n        filters:\n          - throttle_with_priority: 30000ms\n# END_RADAR_BLOCK\n\nnumber:\n# BEGIN_RADAR_BLOCK\n  - platform: ld2410\n    ld2410_id: ld2410_sensor\n    timeout:\n      name: \"Timeout\" # Zeit in Sekunden, die der Präsenzstatus nach Verlassen bestehen bleibt \n    max_move_distance_gate:\n      name: \"Max. Bewegungsdistanz\" # Maximales Distanz-Gate für Bewegungserkennung\n    max_still_distance_gate:\n      name: \"Max. Stillstandsdistanz\" # Maximales Distanz-Gate für Stillstandserkennung\n    light_threshold: # Optional: Lichtschwellenwert für die Lichtfunktion\n      name: \"Licht Schwellenwert\"    \n################################# When in engineering mode ##########################################\n    g0:\n      move_threshold:\n        name: g0 move threshold\n      still_threshold:\n        name: g0 still threshold\n    g1:\n      move_threshold:\n        name: g1 move threshold\n      still_threshold:\n        name: g1 still threshold\n    g2:\n      move_threshold:\n        name: g2 move threshold\n      still_threshold:\n        name: g2 still threshold\n    g3:\n      move_threshold:\n        name: g3 move threshold\n      still_threshold:\n        name: g3 still threshold\n    g4:\n      move_threshold:\n        name: g4 move threshold\n      still_threshold:\n        name: g4 still threshold\n    g5:\n      move_threshold:\n        name: g5 move threshold\n      still_threshold:\n        name: g5 still threshold\n    g6:\n      move_threshold:\n        name: g6 move threshold\n      still_threshold:\n        name: g6 still threshold\n    g7:\n      move_threshold:\n        name: g7 move threshold\n      still_threshold:\n        name: g7 still threshold\n    g8:\n      move_threshold:\n        name: g8 move threshold\n      still_threshold:\n        name: g8 still threshold\n# END_RADAR_BLOCK\n# BEGIN_MAX7219_BLOCK\n  # NEU (V5.2): Helligkeit der Laufschrift (MAX7219-Intensity 0-15)\n  - platform: template\n    name: \"Laufschrift Helligkeit\"\n    id: matrix_brightness\n    min_value: 0\n    max_value: 15\n    step: 1\n    initial_value: 6\n    optimistic: true\n    restore_value: true\n    on_value:\n      - lambda: id(matrix_display).set_intensity((uint8_t) x);\n# END_MAX7219_BLOCK\n###############################\n\n# BEGIN_MAX7219_BLOCK\n################################# MAX7219 LAUFSCHRIFT (NEU in V4/V5) #################################\n# Benachrichtigungen aus Home Assistant:\n#   Entity \"Laufschrift Nachricht\" befuellen -> Laufschrift laeuft.\n#   Entity leeren (oder nur Leerzeichen) -> Uhrzeit/Datum-Wechsel (je 4 s), mittig.\n#   Uhr/Datum abschaltbar: substitution matrix_show_clock: \"false\" (GUI-Option \"Ja/Nein\").\n# WICHTIG: Font-Datei \"5x8.bdf\" muss im selben Ordner wie diese YAML liegen!\n#\n# Beispiel-HA-Automation:\n#   - action: text.set_value\n#     target:\n#       entity_id: text.<geraet_name>_laufchrift_nachricht\n#     data:\n#       value: \"Kaffee ist fertig!\"\n#   - delay: \"00:00:20\"\n#   - action: text.set_value\n#     target:\n#       entity_id: text.<geraet_name>_laufchrift_nachricht\n#     data:\n#       value: \"\"\n################################################################\n# UHRZEIT/DATUM (SNTP) - Zeitquelle fuer die Uhr auf der MAX7219-Matrix.\n# Benoetigt Internet (NTP, UDP-Port 123). Ohne Sync zeigt das Display \"--:--\".\n# Tipp: Ohne Internet 'servers' auf einen lokalen NTP-Server im Netz zeigen\n#       (z. B. IP des Routers oder des HA-Servers).\n################################################################\ntime:\n  - platform: sntp\n    id: esp_time\n    servers:\n      - 0.pool.ntp.org\n      - 1.pool.ntp.org\n    timezone: Europe/Berlin    # CEST/CET-Umstellung automatisch\n    on_time_sync:\n      - logger.log: \"SNTP: Zeit synchronisiert (Europe/Berlin)\"\n\nspi:\n  clk_pin: GPIO15   # CLK der MAX7219-Kette\n  mosi_pin: GPIO16  # DIN der MAX7219-Kette\n\nfont:\n  - file: \"5x8.bdf\"   # Bitmap-Font (5x8) - im Firmware-Ordner ablegen\n    id: matrix_font\n\ntext:\n  - platform: template\n    name: \"Laufschrift Nachricht\"\n    id: marquee_text\n    mode: text\n    optimistic: true\n    restore_value: false\n    icon: mdi:text\n\ndisplay:\n  - platform: max7219digit\n    id: matrix_display\n    cs_pin: GPIO17        # CS der MAX7219-Kette\n    num_chips: ${matrix_num_chips}   # Anzahl Module in Reihe (z. B. 4 = 32x8 Pixel)\n    intensity: 6          # 0-15; niedriger = weniger Strom (bei vielen Chips!)\n    scroll_enable: false  # Component-Scroll AUS: Der setzt die Scroll-Phase beim\n                          # Nachrichtenwechsel nur zurueck, wenn sich die Puffer-\n                          # breite um >= 3 px aendert. Gleich lange Nachrichten\n                          # starten dadurch \"mittig im Scroll\" = Kaudawelsch.\n                          # Scroll laeuft stattdessen manuell unten im Lambda.\n    # Ausrichtung testen (je nach ESPHome-Version):\n    reverse_enable: true      # kehrt die Chip-Reihenfolge der Kette um\n    flip_x: false             # spiegelt einzelne Zeichen horizontal, falls nötig\n    rotate_chip: 0            # 0, 90, 180 oder 270\n    update_interval: 50ms\n    lambda: |-\n      // --- Anzeige-Logik V4 ---\n      // 1) Nachricht gesetzt  -> wie bisher: kurz (<=48 px) = mittig+statisch,\n      //    lang = durchgehende Laufschrift rechts->links (1 px / 50 ms).\n      //    Nur-Leerzeichen zaehlt als LEER (HA-Automationen setzen oft \" \").\n      // 2) Nachricht leer     -> UHRZEIT/DATUM im Wechsel (je 4 s), mittig:\n      //    HH:MM  bzw.  TT.MM.JJ  (Zeit via SNTP, Zeitzone Europe/Berlin).\n      //    Ohne Sync: \"--:--\".\n      static std::string last_msg;\n      static int pos = 0;\n      static uint32_t tick = 0;\n      tick++;  // Laufzaehler fuer den Uhrzeit/Datum-Wechsel\n\n      std::string msg = id(marquee_text).state;\n      bool msg_empty = true;\n      for (char c : msg) {\n        if (c != ' ' && c != '\\t' && c != '\\r' && c != '\\n') { msg_empty = false; break; }\n      }\n\n      const int screen_w = it.get_width();  // echte Breite (z. B. 48 px bei 6 Chips)\n\n      std::string txt = msg;\n      if (msg_empty && ${matrix_show_clock}) {   // Uhr/Datum aus (matrix_show_clock=false) -> Display bleibt leer\n        // ----- Uhrzeit-Modus -----\n        last_msg.clear();\n        auto t = id(esp_time).now();\n        char buf[24];\n        if (!t.is_valid()) {\n          snprintf(buf, sizeof(buf), \"--:--\");       // Noch kein SNTP-Sync\n        } else if ((tick / 80) % 2 == 1) {           // 80 Takte x 50 ms = 4 s\n          t.strftime(buf, sizeof(buf), \"%d.%m.%y\");  // Datum: TT.MM.JJ (8 Zeichen = 40 px)\n        } else {\n          t.strftime(buf, sizeof(buf), \"%H:%M\");     // Uhrzeit: HH:MM (5 Zeichen = 25 px)\n        }\n        txt = buf;\n      } else if (msg != last_msg) {\n        last_msg = msg;\n        pos = 0;   // Neue Nachricht -> sauberer Start\n      }\n\n      int w = 0, xo = 0, bl = 0, h = 0;\n      id(matrix_font).measure(txt.c_str(), &w, &xo, &bl, &h);\n\n      if (w <= screen_w) {\n        // Passt aufs Display -> mittig zentriert, KEIN Scroll.\n        it.print((screen_w - w) / 2, 0, id(matrix_font), txt.c_str());\n      } else {\n        // Laeuft ueber -> durchgehende Laufschrift rechts -> links.\n        const int cycle = w + screen_w;  // nahtlos: Kopf kommt, wenn Schwanz raus ist\n        it.print(screen_w - pos, 0, id(matrix_font), txt.c_str());\n        pos = (pos + 1) % cycle;  // Tempo aendern: px pro Intervall hier anpassen\n      }\n# END_MAX7219_BLOCK\n###############################"</script>
+
+<script id="core">
+// ---- Kern-Logik (1:1 Port von ESPhome_GUI.py, DOM-frei, testbar) ----
+const TOP_KEY_RE = /^([A-Za-z_][\w]*)\s*:/;
+const MARKER_RE = /^\s*#\s*(BEGIN|END)_(\w+)\s*$/;
+
+const WAKEWORD_MODELS = {
+  "okay_nabu":    "okay_nabu",
+  "hey_mycroft":  "hey_mycroft",
+  "hey_jarvis":   "hey_jarvis",
+  "hey_charlie":  "../wakewords/hey_charlie.json",
+  "hey_mcfly":    "../wakewords/hey_mcfly.json",
+  "hey_brainbug": "../wakewords/hey_brainbug.json",
+  "hey_bigbrother": "../wakewords/hey_bigbrother.json"
+};
+const WAKEWORD_ORDER = Object.keys(WAKEWORD_MODELS);
+
+function isTopKey(line){
+  return !!line && !/^\s/.test(line) && TOP_KEY_RE.test(line);
+}
+function sectionHasContent(sec){
+  for (let i = 1; i < sec.length; i++){
+    const l = sec[i], s = l.trim();
+    if (s && !s.startsWith('#') && (l[0] === ' ' || l[0] === '\t')) return true;
+  }
+  return false;
+}
+function splitSections(lines){
+  const preamble = [], sections = [];
+  let cur = null;
+  for (const line of lines){
+    if (isTopKey(line)){ cur = [line]; sections.push(cur); }
+    else if (cur === null) preamble.push(line);
+    else cur.push(line);
+  }
+  return { preamble, sections };
+}
+function emptyTemplateKeys(lines){
+  const { sections } = splitSections(lines);
+  const keys = new Set();
+  for (const sec of sections){
+    if (!sectionHasContent(sec)) keys.add(TOP_KEY_RE.exec(sec[0])[1]);
+  }
+  return keys;
+}
+function stripEmptySections(lines, whitelist){
+  const { preamble, sections } = splitSections(lines);
+  const out = preamble.slice();
+  for (const sec of sections){
+    const key = TOP_KEY_RE.exec(sec[0])[1];
+    if (sectionHasContent(sec) || whitelist.has(key)) out.push(...sec);
+  }
+  return out;
+}
+function slugifyName(name){
+  let slug = name.toLowerCase()
+    .replace(/[^a-z0-9-]+/g, '-').replace(/-+/g, '-').replace(/^-+|-+$/g, '');
+  return slug || "esp32s3-va00";
+}
+function safeFilenameName(name){
+  return [...name].filter(c => /[\p{L}\p{N} _-]/u.test(c)).join('').replace(/\s+$/, '');
+}
+function transformLines(lines, cfg){
+  const activeBlocks = new Set();
+  if (cfg.radar) activeBlocks.add("RADAR_BLOCK");
+  if (cfg.matrix) activeBlocks.add("MAX7219_BLOCK");
+  activeBlocks.add(cfg.audio.startsWith("MAX98357") ? "AUDIO_MAX98357" : "AUDIO_PCM5102A");
+
+  const whitelist = emptyTemplateKeys(lines);
+  const out = [];
+  let inSubs = false, skipBlock = false, inModels = false;
+
+  for (let line of lines){
+    if (isTopKey(line)) inSubs = TOP_KEY_RE.exec(line)[1] === "substitutions";
+
+    if (inSubs){
+      let repl = false;
+      if (/^\s*name\s*:/.test(line)){ line = `  name: ${cfg.safe_name}\n`; repl = true; }
+      else if (/^\s*friendly_name\s*:/.test(line)){ line = `  friendly_name: ${cfg.name}\n`; repl = true; }
+      else if (/^\s*psram_mode\s*:/.test(line)){ line = `  psram_mode: "${cfg.psram_mode}"\n`; repl = true; }
+      else if (/^\s*psram_speed\s*:/.test(line)){ line = `  psram_speed: "${cfg.psram_speed}"\n`; repl = true; }
+      else if (/^\s*speaker_buffer_duration\s*:/.test(line)){ line = `  speaker_buffer_duration: "${cfg.speaker_buffer}"\n`; repl = true; }
+      else if (/^\s*media_player_buffer_size\s*:/.test(line)){ line = `  media_player_buffer_size: "${cfg.media_buffer}"\n`; repl = true; }
+      else if (/^\s*media_player_volume_initial\s*:/.test(line)){ line = `  media_player_volume_initial: "${cfg.volume}"\n`; repl = true; }
+      else if (/^\s*alarm_sound_file\s*:/.test(line)){ line = `  alarm_sound_file: "${cfg.sound_file}"\n`; repl = true; }
+      else if (/^\s*num_leds\s*:/.test(line)){ line = `  num_leds: "${cfg.num_leds}"\n`; repl = true; }
+      else if (/^\s*wakeword_engine_location\s*:/.test(line)){ line = `  wakeword_engine_location: "${cfg.wake_location}"\n`; repl = true; }
+      else if (/^\s*timer_delay\s*:/.test(line)){ line = `  timer_delay: "${cfg.delay}s"\n`; repl = true; }
+      else if (/^\s*matrix_num_chips\s*:/.test(line)){ line = `  matrix_num_chips: "${cfg.matrix_chips}"\n`; repl = true; }
+      if (/^\s*matrix_show_clock\s*:/.test(line)) { line = '  matrix_show_clock: "' + cfg.clock + '"\n'; repl = true; }
+      if (repl){ out.push(line); continue; }
+    }
+
+    if (line.includes("use_address:") && line.includes("IP ist Optional")){
+      if (cfg.ip) line = `  use_address: ${cfg.ip}\n`;
+      out.push(line);
+      continue;
+    }
+
+    const m = MARKER_RE.exec(line);
+    if (m){
+      const kind = m[1], name = m[2];
+      if (name === "WAKEWORD_MODELS"){
+        if (kind === "BEGIN"){
+          inModels = true;
+          for (const ww of cfg.wakewords) out.push(`    - model: ${WAKEWORD_MODELS[ww]}\n`);
+        } else inModels = false;
+        continue;
+      }
+      if (kind === "BEGIN") skipBlock = !activeBlocks.has(name);
+      else skipBlock = false;
+      continue;
+    }
+
+    if (inModels || skipBlock) continue;
+    out.push(line);
+  }
+  return stripEmptySections(out, whitelist);
+}
+function buildFilename(rawName, ip, radar){
+  const safe = safeFilenameName(rawName);
+  const ipSuffix = ip ? `- ${ip}` : "- DHCP";
+  const radarSuffix = radar ? "-Radar" : "-NoRadar";
+  return `GGFW - ${safe} ${ipSuffix}${radarSuffix}.yaml`;
+}
+
+if (typeof module !== "undefined" && module.exports){
+  module.exports = { transformLines, slugifyName, safeFilenameName,
+                     buildFilename, WAKEWORD_ORDER, WAKEWORD_MODELS };
+}
+</script>
+
+<script id="ui">
+// ---- UI (Look wie die Tkinter-GUI) ----
+const TEMPLATE_TEXT = JSON.parse(document.getElementById("template-data").textContent);
+
+const INFO = {
+  name: ["Geräte-Kennung", "Eindeutiger Name des ESP32-S3 für Home Assistant und ESPHome."],
+  ip: ["Ziel IP-Adresse", "Vorgabe: 192.168.0.2.\nFeld leeren -> das Gerät verwendet automatisch DHCP."],
+  audio: ["Audio-Modul (DAC)", "MAX98357A = Verstaerker mit Lautsprecher-Ausgang (Standard).\nPCM5102A = reiner I2S-DAC fuer Line-Out (~2 Vrms),\nbraucht Aktivboxen/Endstufe. SCK-Pin auf GND legen!\n\nDer ESPHome-Kern ist fuer beide identisch (GPIO5/6/7, dac_type: external)."],
+  radar: ["Radar-Modul (LD2410)", "Aktiviert/Deaktiviert das LD2410 Radar-Modul im Firmware-Code.\nGPIO43=TX->RX des LD2410, GPIO44=RX->TX, GPIO42=OUT-Pin, 5V/GND.\n\nBei 'Nein' werden alle Radar-Bloecke komplett entfernt."],
+  matrix: ["MAX7219 LED-Matrix", "Dot-Matrix-Module (8x8) in Reihe:\nGPIO15=CLK, GPIO16=DIN, GPIO17=CS.\n5V direkt an die Module, gemeinsamer GND-Sternpunkt!\n\nZeigt Nachrichten aus HA bzw. Uhrzeit/Datum (SNTP).\nFont-Datei '5x8.bdf' muss im ESPHome-Ordner liegen.\n\nACHTUNG: Bei JA ist nur EIN WakeWord waehlbar!"],
+  chips: ["Modulanzahl", "MAX7219-Module in Reihe (1-12, Standard 4, Pfeile hoch/runter).\nFeld erst bei MAX7219 = Ja aktiv."],
+  clock: ["Uhrzeit/Datum auf der Matrix", "Zeigt bei leerer Nachricht im Wechsel die Uhrzeit (HH:MM)\nbzw. das Datum (TT.MM.JJ), je 4 s, mittig (SNTP Europe/Berlin).\n\nBei NEIN: Display bleibt bei leerer Nachricht leer\n(nur Laufschrift-Nachrichten aus HA).\n\nNur wirksam bei MAX7219 = Ja."],
+  wakeloc: ["WakeWord engine location", "On device = WakeWord-Erkennung auf dem ESP32 (micro_wake_word).\nIn Home Assistant = Audio-Stream zu HA, Erkennung in HA.\nWird als Voreinstellung in die FW geschrieben; in HA zusaetzlich\nper Select-Einstellung 'WakeWord engine location' umschaltbar."],
+  wwcustom: ["Eigene WakeWords (Custom)", "hey_charlie, hey_mcfly, hey_brainbug und hey_bigbrother sind KEINE\nESPHome-integrierten WakeWords, sondern eigene, trainierte Modelle.\n\nVor der Verwendung:\n1. Dateien im Bereich 'Eigene WakeWord-Dateien (Download)' holen\n   (JSON-Manifest + TFLITE-Modell).\n2. Nach /config/wakewords/ kopieren, d.h. in den ESPHome-Ordner:\n   ../wakewords/hey_charlie.json bzw. hey_charlie.tflite usw.\n\nDie Firmware referenziert die Modelle ueber das JSON-Manifest;\nfehlen die Dateien, schlägt Kompilieren/Flashen fehl."],
+  psrammode: ["PSRAM Modus", "Octal = Höhere Bandbreite für PSRAM auf ESP32-S3 N16R8.\nQuad = Für kleinere Boards mit Quad-PSRAM."],
+  psramspeed: ["PSRAM Speed", "80MHz bietet maximalen Durchsatz für Voice Assistant & Audio streaming.\n40MHz wählen, falls Stabilitätsprobleme auftreten."],
+  speaker: ["Speaker Buffer Duration", "Puffergröße für den I2S Lautsprecher. 1000ms verhindert Stottern bei Ansagen."],
+  media: ["Media Player Buffer (Bytes)", "Puffer für Music Assistant & TTS Streaming:\n524288 = 512KB (Empfohlen)\n262144 = 256KB\n1048576 = 1MB\n2000000 = 2MB"],
+  volume: ["Initial Volume", "Start-Lautstärke des Lautsprechers nach dem Booten."],
+  sound: ["Audio Datei", "Dateiname der WAV-Datei aus dem ESPHome Ordner, die bei Alarm/Timer abgespielt wird."],
+  leds: ["Anzahl LEDs", "Anzahl der adressierbaren SK6812/WS2812 LEDs auf GPIO18."],
+  delay: ["Klingel-Timer", "Dauer in Sekunden, wie lange das Alarmsignal bei Auslösung wiedergegeben wird, ist abhängig von der Dateilänge."],
+  help: ["GigaGremlin Info (Ver 2.0 Web)",
+    "1. Das Tool passt Variablen in 'substitutions:' an.\n2. Ziel IP-Adresse: mit 192.168.0.2 vorbelegt.\n   Feld leeren -> DHCP.\n3. Radar/MAX7219/Audio/WakeWords steuern die Block-Marker\n   in der Universal-Datei (Universal 2.0).\n4. [?] Buttons fuer Detail-Erlaeuterungen.\n\nNEU in Ver 2.0:\n- Audio-Modul: MAX98357A (Verstaerker, Standard) oder PCM5102A\n  (Line-Out). PCM5102A-Hinweis: SCK-Pin auf GND (kein MCLK)!\n- MAX7219 LED-Matrix (Ja/Nein, Standard NEIN) + Modulanzahl\n  in Reihe (1-12, Standard 4). Bei JA: Laufschrift + Uhrzeit/Datum.\n  Font-Datei '5x8.bdf' muss im ESPHome-Ordner liegen!\n- Uhrzeit/Datum auf der Matrix separat Ja/Nein (Standard JA).\n- WakeWords per Checkbox (Standard: okay_nabu).\n  ACHTUNG: bei MAX7219 = JA ist nur EIN WakeWord erlaubt.\n  Eigene WakeWords werden als '../wakewords/xxx.json'\n  referenziert - die Dateien (JSON + TFLITE) gibt es unten im Download-Bereich; vor dem Flashen nach /config/wakewords/ (= ../wakewords/ im ESPHome-Projekt) kopieren!\n\nPinout:\nMAX98357A: GPIO5=BCLK(rot), GPIO6=LRC(weiss), GPIO7=DIN(gruen),\n           GPIO21=SD(blau), Vin=5V\nPCM5102A:  GPIO5=BCK, GPIO6=LRCK, GPIO7=DIN, GPIO21=XSMT(opt.),\n           SCK -> GND !!!\nINMP441:   GPIO1=SCK, GPIO2=WS, GPIO8=SD, VDD=3,3V\nLD2410:    GPIO43=TX->RX, GPIO44=RX->TX, GPIO42=OUT, 5V/GND\nMAX7219:   GPIO15=CLK, GPIO16=DIN, GPIO17=CS (Module in Reihe)\nLED:       GPIO18 (SK6812) | Button: GPIO20 | Onboard: GPIO48"]
+};
+
+function showModal(title, text, pre){
+  document.getElementById("modalTitle").textContent = "Info: " + title;
+  const body = document.getElementById("modalBody");
+  body.textContent = "";
+  if (pre){
+    const p = document.createElement("pre");
+    p.textContent = text;
+    body.appendChild(p);
+  } else {
+    body.textContent = text;
+  }
+  document.getElementById("overlay").classList.add("open");
+}
+document.getElementById("modalClose").onclick = () =>
+  document.getElementById("overlay").classList.remove("open");
+document.getElementById("overlay").onclick = (e) => {
+  if (e.target.id === "overlay") e.target.classList.remove("open");
+};
+document.getElementById("helpBtn").onclick = () => showModal(INFO.help[0], INFO.help[1]);
+document.querySelectorAll(".q[data-info]").forEach(b => {
+  b.onclick = () => showModal(INFO[b.dataset.info][0], INFO[b.dataset.info][1]);
+});
+
+// ---- Radio-Gruppen bauen ----
+function makeRadioGroup(elId, options, name, defaultValue){
+  const el = document.getElementById(elId);
+  const items = [];
+  for (const [label, value] of options){
+    const lab = document.createElement("label");
+    lab.className = "rb";
+    const inp = document.createElement("input");
+    inp.type = "radio"; inp.name = name; inp.value = value;
+    if (value === defaultValue) inp.checked = true;   // Voreinstellung sichtbar setzen
+    const dot = document.createElement("span"); dot.className = "dot";
+    const txt = document.createElement("span"); txt.className = "txt"; txt.textContent = label;
+    lab.append(inp, dot, txt);
+    lab.onclick = () => { inp.checked = true; refreshSelections(); };
+    el.appendChild(lab);
+    items.push({ lab, inp, value });
+  }
+  const group = { el, items, active: true };
+  group.get = () => (items.find(i => i.inp.checked) || {}).value;
+  group.setActive = (on) => {
+    group.active = on;
+    el.classList.toggle("inactive", !on);
+    items.forEach(i => { i.inp.disabled = !on; });
+  };
+  el._group = group;
+  return group;
+}
+const grAudio    = makeRadioGroup("grAudio",
+  [["MAX98357 (Verstärker)", "MAX98357"], ["PCM5102A (LineOut)", "PCM5102A"]], "audio", "MAX98357");
+const grRadar    = makeRadioGroup("grRadar", [["Ja", "true"], ["Nein", "false"]], "radar", "false");
+const grMatrix   = makeRadioGroup("grMatrix", [["Ja", "true"], ["Nein", "false"]], "matrix", "false");
+const grClock    = makeRadioGroup("grClock", [["Ja", "true"], ["Nein", "false"]], "clock", "true");
+const grWakeLoc  = makeRadioGroup("grWakeLoc",
+  [["On device", "On device"], ["In Home Assistant", "In Home Assistant"]], "wakeloc", "On device");
+const grPsramMode  = makeRadioGroup("grPsramMode", [["octal", "octal"], ["quad", "quad"]], "psrammode", "octal");
+const grPsramSpeed = makeRadioGroup("grPsramSpeed", [["80MHz", "80MHz"], ["40MHz", "40MHz"]], "psramspeed", "80MHz");
+const grSpeaker    = makeRadioGroup("grSpeaker", [["1000ms", "1000ms"], ["500ms", "500ms"]], "speaker", "1000ms");
+grClock.setActive(false);   // initial: Matrix = Nein
+
+// ---- WakeWord-Checkboxen (links: HA-WakeWords, rechts: eigene) ----
+// WICHTIG: input sitzt als GESCHWISTER-Element ausserhalb des labels
+// (keine implizite Label-Assoziation) -> ein Label-Klick toggelt
+// genau einmal; sonst kassiert der Browser native Activation +
+// manueller Toggle und es passiert optisch nichts.
+const wwState = {};
+const WW_HA = ["okay_nabu", "hey_mycroft", "hey_jarvis"];
+const WW_OWN = ["hey_charlie", "hey_mcfly", "hey_brainbug", "hey_bigbrother"];
+const wwHaWrap = document.getElementById("wwHa");
+const wwOwnWrap = document.getElementById("wwOwn");
+for (const key of [...WW_HA, ...WW_OWN]){
+  const item = document.createElement("div");
+  item.className = "cbitem";
+  const inp = document.createElement("input");
+  inp.type = "checkbox"; inp.value = key;
+  if (key === "okay_nabu") inp.checked = true;
+  const lab = document.createElement("label");
+  lab.className = "cb";
+  const box = document.createElement("span"); box.className = "box";
+  const txt = document.createElement("span"); txt.className = "txt"; txt.textContent = key;
+  lab.append(box, txt);
+  lab.onclick = (e) => {
+    e.preventDefault();
+    const matrixOn = grMatrix.get() === "true";
+    if (!inp.checked && matrixOn){
+      // bei Matrix=Ja: nur EIN WakeWord waehlbar -> Klick wechselt die Auswahl
+      inp.checked = true;
+      for (const k of Object.keys(wwState)) if (k !== key) wwState[k].checked = false;
+      refreshSelections();
+      return;
+    }
+    inp.checked = !inp.checked;
+    if (inp.checked && matrixOn){
+      for (const k of Object.keys(wwState)) if (k !== key) wwState[k].checked = false;
+    }
+    refreshSelections();
+  };
+  item.append(inp, lab);
+  (WW_HA.includes(key) ? wwHaWrap : wwOwnWrap).appendChild(item);
+  wwState[key] = inp;
+}
+
+function refreshSelections(){
+  for (const g of [grAudio, grRadar, grMatrix, grClock, grWakeLoc, grPsramMode, grPsramSpeed, grSpeaker]){
+    for (const i of g.items) i.lab.classList.toggle("sel", i.inp.checked);
+  }
+  for (const k of Object.keys(wwState))
+    wwState[k].nextElementSibling.classList.toggle("checked", wwState[k].checked);
+}
+refreshSelections();
+
+// ---- Matrix-Toggle: Modulanzahl + Uhr/Datum + WakeWord-Einzelwahl ----
+function onMatrixChange(){
+  const on = grMatrix.get() === "true";
+  document.getElementById("inChips").disabled = !on;
+  grClock.setActive(on);
+  if (on){
+    const checked = Object.keys(wwState).filter(k => wwState[k].checked);
+    if (checked.length > 1){
+      for (const k of checked.slice(1)) wwState[k].checked = false;
+      showModal("MAX7219 aktiv", "Bei aktiver MAX7219-Matrix ist nur EIN WakeWord erlaubt.\nEs wurde das erste WakeWord uebernommen.");
+    } else if (checked.length === 0){
+      wwState["okay_nabu"].checked = true;
+    }
+  }
+  refreshSelections();
+}
+grMatrix.items.forEach(i => { i.inp.addEventListener("change", onMatrixChange); i.lab.addEventListener("click", () => setTimeout(onMatrixChange, 0)); });
+
+// ---- Eigene WakeWord-Dateien: Download-Bereich ----
+const WW_RAW = "https://raw.githubusercontent.com/GigaGremlin/esp32-voice-assistant-4-home-assistant/main/WakeWord/";
+const wwDl = document.getElementById("wwDl");
+function downloadB64(b64, filename, mime){
+  const bin = atob(b64);
+  const arr = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+  const blob = new Blob([arr], { type: mime });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+for (const key of WW_OWN){
+  const row = document.createElement("div");
+  row.className = "row2";
+  const name = document.createElement("span");
+  name.className = "txt"; name.textContent = key;
+  const bj = document.createElement("button");
+  bj.className = "dl-btn"; bj.textContent = "JSON";
+  bj.onclick = () => window.open(WW_RAW + key + "/" + key + ".json", "_blank");
+  const bt = document.createElement("button");
+  bt.className = "dl-btn"; bt.textContent = "TFLITE";
+  bt.onclick = () => window.open(WW_RAW + key + "/" + key + ".tflite", "_blank");
+  const hint = document.createElement("span");
+  hint.className = "hint";
+  hint.textContent = "→ /config/wakewords/" + key + ".json + ." + key + ".tflite";
+  row.append(name, bj, bt, hint);
+  wwDl.appendChild(row);
+}
+
+// ---- Generieren ----
+function collectCfg(){
+  const rawName = document.getElementById("inName").value.trim();
+  const ip = document.getElementById("inIp").value.trim();
+  const matrix = grMatrix.get() === "true";
+  const radar = grRadar.get() === "true";
+  const wakewords = Object.keys(wwState).filter(k => wwState[k].checked);
+
+  if (!rawName) return { error: "Bitte gib eine Geraete-Kennung an!" };
+  if (wakewords.length === 0) return { error: "Bitte mindestens ein WakeWord auswaehlen!" };
+  if (matrix && wakewords.length > 1)
+    return { error: "Bei aktivierter MAX7219-Matrix ist nur EIN WakeWord erlaubt!\nBitte die Auswahl reduzieren." };
+  let chips = 4;
+  if (matrix){
+    const v = document.getElementById("inChips").value.trim();
+    if (!/^\d+$/.test(v)) return { error: "Modulanzahl: bitte ganze Zahl eingeben!" };
+    chips = parseInt(v, 10);
+    if (!(chips >= 1 && chips <= 12)) return { error: "Modulanzahl muss zwischen 1 und 12 liegen!" };
+  }
+  if (ip && !/^\d{1,3}(\.\d{1,3}){3}$/.test(ip)) return { error: "Ungueltige IP-Adresse: " + ip };
+
+  const clock = matrix ? (grClock.get() === "true" ? "true" : "false") : "true";
+  return {
+    cfg: {
+      safe_name: slugifyName(rawName),
+      name: rawName,
+      ip: ip,
+      radar: radar,
+      matrix: matrix,
+      matrix_chips: String(chips),
+      audio: grAudio.get(),
+      clock: clock,
+      wakewords: wakewords,
+      psram_mode: grPsramMode.get(),
+      wake_location: grWakeLoc.get(),
+      psram_speed: grPsramSpeed.get(),
+      speaker_buffer: grSpeaker.get(),
+      media_buffer: document.getElementById("selMedia").value,
+      volume: document.getElementById("selVolume").value,
+      sound_file: document.getElementById("inSound").value.trim() || "gg_alarm.wav",
+      num_leds: document.getElementById("inLeds").value.trim() || "1",
+      delay: document.getElementById("inDelay").value.trim() || "12"
+    },
+    rawName, ip, radar, matrix, chips, wakewords, clock
+  };
+}
+
+function generateYaml(){
+  const r = collectCfg();
+  if (r.error){ showModal("Fehler", r.error); return null; }
+  const lines = TEMPLATE_TEXT.match(/[^\n]*\n|[^\n]+$/g) || [];
+  return transformLines(lines, r.cfg).join("");
+}
+
+document.getElementById("genBtn").onclick = () => {
+  const r = collectCfg();
+  if (r.error){ showModal("Fehler", r.error); return; }
+  const lines = TEMPLATE_TEXT.match(/[^\n]*\n|[^\n]+$/g) || [];
+  const result = transformLines(lines, r.cfg).join("");
+  const filename = buildFilename(r.rawName, r.ip, r.radar);
+  const blob = new Blob([result], { type: "text/yaml;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+
+  const modeText = r.ip ? "Statische IP: " + r.ip : "DHCP Modus";
+  const clockText = r.matrix ? (r.clock === "true" ? "Ja" : "Nein") : "-";
+  showModal("GigaGremlin Erfolg",
+    "Konfiguration fuer '" + r.rawName + "' (" + modeText + ") wurde erzeugt!\n\n" +
+    "Datei: " + filename + " (Download gestartet)\n" +
+    "Audio-Modul: " + (r.cfg.audio === "MAX98357" ? "MAX98357 (Verstärker)" : "PCM5102A (LineOut)") + "\n" +
+    "MAX7219: " + (r.matrix ? "Ja (" + r.chips + " Module)" : "Nein") + "\n" +
+    "Uhrzeit/Datum: " + clockText + "\n" +
+    "WakeWords: " + r.wakewords.join(", "));
+};
+
+document.getElementById("previewBtn").onclick = () => {
+  const text = generateYaml();
+  if (text === null) return;
+  showModal("YAML-Vorschau", text, true);
+};
+</script>
+</body>
+</html>
