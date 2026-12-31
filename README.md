@@ -136,6 +136,11 @@ es auch ein neues GuiTool, **New-ESPhome_GUI.exe**
 * 📐 [3D-Druck Dateien (STL)](3D-Print/)
 * 📥 [**MaxiRadar-Version (S3-MaxiBox mit Radar, 9 STL)**](3D-Print/MaxiRadar-Version/) – Gehäuse-Set für die MaxiRadar-Variante (BassTube, Bottom, Center, Feet, Top, Switch, …).
 
+**Update: Dezember 2026** – Neues Großes Maxi-Gehäuse für einen 6,5" / 165mm Lautsprecher:
+
+![Maxi-Gehäuse 6,5 Zoll - Ansicht 1](3D-Print/MaxiRadar-Version/images/maxi-gehaeuse-65zoll-01.jpg)
+![Maxi-Gehäuse 6,5 Zoll - Ansicht 2 (mit Lautsprecher-Referenz)](3D-Print/MaxiRadar-Version/images/maxi-gehaeuse-65zoll-02.jpg)
+
 **Es gibt jetzt auch eine neue universal 2,5"-Speaker-Halterung die mit M4 Schrauben funktioniert.**
 * *******************************************************************************
 
