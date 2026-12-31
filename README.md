@@ -91,30 +91,6 @@ verstehe ich jetzt auch die Probleme, die einige von Euch beim Nachbau hatten.
 
 ---
 
-## 🆕 NEU (31.12.2026): Generator-Webseite & eigene WakeWords
-
-- **Web-Firmware-Generator** (läuft im Browser, ohne Installation):
-  👉 https://gigagremlin.github.io/esp32-voice-assistant-4-home-assistant/GGFW_Generator_Web.html
-- **Eigene WakeWords** — `hey_charlie`, `hey_mcfly`, `hey_brainbug` und `hey_bigbrother`:
-  JSON-Manifest + TFLITE-Modell liegen im Ordner [WakeWord/](./WakeWord) (je Unterverzeichnis),
-  auf der Generator-Seite direkt verlinkt (Download-Buttons) und in der GUI auswählbar.
-- **Desktop-GUI** (EXE): unter [gui-tool/](./gui-tool)
-
-**Web firmware generator** (runs in the browser) and custom **wake words** (`hey_charlie`, `hey_mcfly`,
-`hey_brainbug`, `hey_bigbrother`) are now available — see [WakeWord/](./WakeWord) and the generator page above.
-
-# YouTube: ESP32 S3 Voice Assistant Pro
-
-<div align="center">
-  <a href="https://youtu.be/G6M7URdppqs">
-    <img src="https://img.youtube.com/vi/G6M7URdppqs/maxresdefault.jpg" alt="Video Anleitung" width="800">
-  </a>
-  <p>📺 <i>Klicke auf das Bild, um das Video auf YouTube zu starten</i></p>
-</div>
-
-
----
-
 ## 🛠️ Downloads & Firmware
 
 Wähle die passende Version für deine Hardware:
@@ -151,6 +127,9 @@ es auch ein neues GuiTool, **New-ESPhome_GUI.exe**
 * 🖥️ [**New-ESPhome_GUI (EXE)**](gui-tool/)
   
 **Nutze dieses Tool, um WLAN-Daten und Namen direkt in der Firmware anzupassen.**
+
+* 🌐 [**GGFW Generator Webseite (online, ohne Installation)**](https://gigagremlin.github.io/esp32-voice-assistant-4-home-assistant/GGFW_Generator_Web.html) – dieselbe Konfigurations-GUI direkt im Browser, inkl. WakeWord-Auswahl.
+* 🎙️ [**Eigene WakeWords als ZIP**](https://github.com/GigaGremlin/esp32-voice-assistant-4-home-assistant/tree/main/WakeWord) – hey_bigbrother, hey_brainbug, hey_charlie, hey_mcfly (je ZIP mit JSON + TFLITE; entpacken nach `/config/wakewords/`).
 * *******************************************************************************
 
 ### 4. Gehäuse & 3D-Druck
