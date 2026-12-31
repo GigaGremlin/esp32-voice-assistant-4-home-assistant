@@ -24,5 +24,9 @@ and saves time. Furthermore, I strongly recommend using a static IP address for 
 
 # **Aktuelle Version** – `ESPhome_GUI-V5.exe` (GGFW Firmware Generator)
 
+![ESP32-FW-GUI Ver 2.0 – Oberfläche](images/ESPhome_GUI-V5-Oberflaeche.png)
+
+*Die Oberfläche des neuen GUIs: Firmware-Basis, Geräte-Kennung, Ziel-IP, Audio-/Radar-/LED-Wahl, WakeWords (integriert + eigene) und YAML-Export.*
+
 **DE:** Das aktuelle GUI (Ver. 5) erzeugt die Universal-2.0-Konfiguration für das neue Pin-Layout: Gerätename, IP, Wake-Wort-Auswahl (eigene Modelle als ZIP-Download), Ausgangswahl PCM5102A/MAX98357A u. v. m. Online-Alternative ohne Installation: die Generator-Webseite in der Haupt-README.
 **EN:** *Current GUI (Ver. 5): generates the Universal 2.0 config for the new pin layout — device name, IP, wake word choice (custom models as ZIP downloads), PCM5102A/MAX98357A output and more. Online alternative without installation: the web generator linked in the main README.*
