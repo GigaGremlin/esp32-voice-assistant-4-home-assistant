@@ -7,19 +7,6 @@
 
 ---
 
-## 🆕 NEU (31.12.2026): Generator-Webseite & eigene WakeWords
-
-- **Web-Firmware-Generator** (läuft im Browser, ohne Installation):
-  👉 https://gigagremlin.github.io/esp32-voice-assistant-4-home-assistant/GGFW_Generator_Web.html
-- **Eigene WakeWords** — `hey_charlie`, `hey_mcfly`, `hey_brainbug` und `hey_bigbrother`:
-  JSON-Manifest + TFLITE-Modell liegen im Ordner [WakeWord/](./WakeWord) (je Unterverzeichnis),
-  auf der Generator-Seite direkt verlinkt (Download-Buttons) und in der GUI auswählbar.
-- **Desktop-GUI** (EXE): unter [gui-tool/](./gui-tool)
-
-**Web firmware generator** (runs in the browser) and custom **wake words** (`hey_charlie`, `hey_mcfly`,
-`hey_brainbug`, `hey_bigbrother`) are now available — see [WakeWord/](./WakeWord) and the generator page above.
----
-
 ## Über dieses Projekt
 
 **(ESP32-S3 WROOM-1-N16-R8) Home Assistant Voice Assistant Pro Version**
@@ -101,6 +88,20 @@ verstehe ich jetzt auch die Probleme, die einige von Euch beim Nachbau hatten.
 </div>
 
 ---
+
+---
+
+## 🆕 NEU (31.12.2026): Generator-Webseite & eigene WakeWords
+
+- **Web-Firmware-Generator** (läuft im Browser, ohne Installation):
+  👉 https://gigagremlin.github.io/esp32-voice-assistant-4-home-assistant/GGFW_Generator_Web.html
+- **Eigene WakeWords** — `hey_charlie`, `hey_mcfly`, `hey_brainbug` und `hey_bigbrother`:
+  JSON-Manifest + TFLITE-Modell liegen im Ordner [WakeWord/](./WakeWord) (je Unterverzeichnis),
+  auf der Generator-Seite direkt verlinkt (Download-Buttons) und in der GUI auswählbar.
+- **Desktop-GUI** (EXE): unter [gui-tool/](./gui-tool)
+
+**Web firmware generator** (runs in the browser) and custom **wake words** (`hey_charlie`, `hey_mcfly`,
+`hey_brainbug`, `hey_bigbrother`) are now available — see [WakeWord/](./WakeWord) and the generator page above.
 
 # YouTube: ESP32 S3 Voice Assistant Pro
 
