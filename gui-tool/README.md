@@ -19,3 +19,10 @@ and saves time. Furthermore, I strongly recommend using a static IP address for 
 
 ---
 <img width="10240" height="5760" alt="GG-VA-FWTool" src="https://github.com/user-attachments/assets/87f38912-0ce3-4951-9b94-56dd0fe0f08a" />
+
+---
+
+# **Aktuelle Version** – `ESPhome_GUI-V5.exe` (GGFW Firmware Generator)
+
+**DE:** Das aktuelle GUI (Ver. 5) erzeugt die Universal-2.0-Konfiguration für das neue Pin-Layout: Gerätename, IP, Wake-Wort-Auswahl (eigene Modelle als ZIP-Download), Ausgangswahl PCM5102A/MAX98357A u. v. m. Online-Alternative ohne Installation: die Generator-Webseite in der Haupt-README.
+**EN:** *Current GUI (Ver. 5): generates the Universal 2.0 config for the new pin layout — device name, IP, wake word choice (custom models as ZIP downloads), PCM5102A/MAX98357A output and more. Online alternative without installation: the web generator linked in the main README.*
