@@ -74,8 +74,10 @@ verstehe ich jetzt auch die Probleme, die einige von Euch beim Nachbau hatten.
 </div></div>
 
 ---
+---
+</div></div>
 
-# 🔌 Neue LineOut-Variante (PCM5102A)
+# 🔌 ACHTUNG - Neue LineOut-Variante (PCM5102A)
   <div align="center">
   <a href="https://gigagremlin.github.io/esp32-voice-assistant-4-home-assistant/PinLayout_PCM5102A_GGFW-VAxx_1.2.html">
     <img src="https://img.shields.io/badge/NEU%21-Neue%20Hardware--Version%20mit%20Line--Out-c3002f?style=for-the-badge&labelColor=ffb300" alt="NEU! Neue Hardware-Version mit Line-Out" height="40">
@@ -83,8 +85,9 @@ verstehe ich jetzt auch die Probleme, die einige von Euch beim Nachbau hatten.
   <p>📄 <a href="https://gigagremlin.github.io/esp32-voice-assistant-4-home-assistant/PinLayout_PCM5102A_GGFW-VAxx_1.2.html"><b>Pin-Layout &amp; Verdrahtungsplan — Komplette Anleitung</b></a></p>
   <p>🔊 <i>Ergänzung zur Pro-Version: Der Umstieg vom MAX98357A auf den PCM5102A (Line-Out)
     <p> Verdrahtungsplan, Lötpunkte &amp; was entfällt... </i></p>
-</div>
+</div></div>
 
+---
 ---
 
 ## 🛠️ Downloads & Firmware
@@ -98,11 +101,12 @@ Wähle die passende Version für deine Hardware:
 ### 2. Firmware new PinOut Version (YAML Dateien)
 **(Achtung - Bitte nur noch die Neue Version verwenden !!!)**
 * 📥 [**New PinOut Version - Universal Version**](firmware/new/) – Optimiert für alle S3 Module.
-* 📥 [**Universal 1.2 – PCM5102A Line-Out Variante**](firmware/new/GGFW-ESP32S3-VAxx_Universal_1.2_PCM5102A.yaml) – Neue Hardware-Version mit Line-Out (PCM5102A statt MAX98357A) – [🔌 Pin-Layout & Verdrahtungsplan](https://gigagremlin.github.io/esp32-voice-assistant-4-home-assistant/PinLayout_PCM5102A_GGFW-VAxx_1.2.html)
+* 📥 [**Universal 1.2 – PCM5102A Line-Out Variante**](firmware/new/GGFW-ESP32S3-VAxx_Universal_1.2_PCM5102A.yaml)
+* <p> Neue Hardware-Version mit Line-Out (PCM5102A statt MAX98357A) – [🔌 Pin-Layout & Verdrahtungsplan](https://gigagremlin.github.io/esp32-voice-assistant-4-home-assistant/PinLayout_PCM5102A_GGFW-VAxx_1.2.html)
 * 📥 [**Universal 2.0 – aktuelle Version**](firmware/new/GGFW-ESP32S3-VAxx_Universal_2.0.yaml) – aktuelles Universal-Setup (Release [v2.1.0](https://github.com/GigaGremlin/esp32-voice-assistant-4-home-assistant/releases/tag/v2.1.0)).
-  
-**Aber was, wenn ich kein Radar-Modul will ??!**
-
+* 📁 [Alle Firmware-Versionen durchsuchen](firmware/)
+* *******************************************************************************
+### 2.1 Aber was, wenn ich kein Radar-Modul will ??!
 ... kein Problem, dann diese Kabel einfach weglassen...
 Meine neue Firmware-GUI Version kann jetzt beide Varianten aus der 
 neuen Universal-Firmware für Deine Home Assistant Ansprüche erstellen. 
@@ -111,8 +115,6 @@ Wer kein LD2410 Radar Modul nutzt, kann einfach den Haken in der GUI weglassen.
 Die Standardeinstellung ist ausgeschaltet, aber alle anderen sollten den Haken setzen! 
 Hier kann jetzt auch direkt an einigen anderen “Stellschrauben“ gedreht werden.
 
-* *******************************************************************************
-* 📁 [Alle Firmware-Versionen durchsuchen](firmware/)
 * *******************************************************************************
 
 ### 3. Tools & Personalisierung
