@@ -3,8 +3,8 @@
 ---
 
 ### 📦 Neues Großes Maxi-Gehäuse für einen 6,5" / 165mm Lautsprecher
-**DE:** Neues Großes Maxi-Gehäuse (MaxiRadar-Version) für einen 6,5-Zoll-/165-mm-Lautsprecher – komplettes STL-Set im Unterordner [MaxiRadar-Version](MaxiRadar-Version/).  
-**EN:** *New large maxi enclosure (MaxiRadar-Version) for a 6.5-inch / 165 mm speaker – complete STL set in the [MaxiRadar-Version](MaxiRadar-Version/) subfolder.*
+**DE:** Neues Großes Maxi-Gehäuse (MaxiRadar-Version) für einen 6,5-Zoll-/165-mm-Lautsprecher <p> komplettes STL-Set im Unterordner [MaxiRadar-Version](MaxiRadar-Version/). <p>  
+**EN:** *New large maxi enclosure (MaxiRadar-Version) for a 6.5-inch / 165 mm speaker <p> complete STL set in the [MaxiRadar-Version](MaxiRadar-Version/) subfolder.*
 
 <div align="center">
   <img width="49%" alt="Maxi-Gehäuse 6,5 Zoll - Ansicht 1" src="https://github.com/user-attachments/assets/816230a9-db97-45c0-875f-174b926a92aa" />
