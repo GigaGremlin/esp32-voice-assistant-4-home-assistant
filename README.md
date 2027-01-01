@@ -1,5 +1,3 @@
-# 🎙️ ESP32 Voice-Assistant für Home Assistant
-
 <div align="center">
   <img width="600" alt="VA-Moon" src="https://github.com/user-attachments/assets/c9c8cb89-40a4-4bee-bc80-fd2fa3c6d50e" />
 </div>
@@ -138,11 +136,22 @@ es auch ein neues GuiTool, **New-ESPhome_GUI.exe**
 * 📥 [**MaxiRadar-Version (S3-MaxiBox mit Radar, 9 STL)**](3D-Print/MaxiRadar-Version/) – Gehäuse-Set für die MaxiRadar-Variante (BassTube, Bottom, Center, Feet, Top, Switch, …).
 
 **Update: Dezember 2026** – Neues Großes Maxi-Gehäuse für einen 6,5" / 165mm Lautsprecher:
+<div align="center">
 
-![Maxi-Gehäuse 6,5 Zoll - Ansicht 1](3D-Print/MaxiRadar-Version/images/maxi-gehaeuse-65zoll-01.jpg)
-![Maxi-Gehäuse 6,5 Zoll - Ansicht 2 (mit Lautsprecher-Referenz)](3D-Print/MaxiRadar-Version/images/maxi-gehaeuse-65zoll-02.jpg)
+<img width="600" alt="MAXI-Bild1" src="https://github.com/user-attachments/assets/b0ab8473-601c-4b35-af04-77e85fb12c57" />
 
+<img width="600" alt="MAXI-Bild2" src="https://github.com/user-attachments/assets/be955554-6805-4c67-800c-224f3f28935a" />
+
+
+
+
+
+* *******************************************************************************
 **Es gibt jetzt auch eine neue universal 2,5"-Speaker-Halterung die mit M4 Schrauben funktioniert.**
+ <div align="center">
+ <img width="600" alt="580807115-7a6f5869-720b-4f5d-b7a7-12fa84b45a18" src="https://github.com/user-attachments/assets/40f5ff08-15df-44f6-8cd7-4ebcbf78a65e" />
+ <img width="600" alt="580807122-5cfd4770-a97f-4e9b-b890-d0ceec711f99" src="https://github.com/user-attachments/assets/fd9dd83e-cfaa-40ca-b82b-213aaf0ef9d1" />
+
 * *******************************************************************************
 
 ### 5. Home Assistant - Integration
@@ -155,7 +164,7 @@ es auch ein neues GuiTool, **New-ESPhome_GUI.exe**
 ---
 
 <div align="center">
-<i>Zuletzt aktualisiert: August 2026</i>
+<i>Zuletzt aktualisiert: 31 Dezember 2026</i>
 </div>
 
 </div></div>   
