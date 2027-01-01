@@ -111,7 +111,8 @@ Hier kann jetzt auch direkt an einigen anderen “Stellschrauben“ gedreht werd
 ### **Achtung !!!** - Nutze am einfachsten das neue 🪄 Online-Tool, <p> um WLAN-Daten und Namen direkt in der Firmware anzupassen.
 * 🌐 [**GGFW Generator Webseite (online, ohne Installation)**](https://gigagremlin.github.io/esp32-voice-assistant-4-home-assistant/GGFW_Generator_Web.html)
   <p> das neue Konfigurations-GUI direkt im Browser, inkl. WakeWord-Auswahl.
-
+<p>🧨🧨🧨💣🧨🧨🧨💣🧨🧨🧨💣🧨🧨🧨💣🧨🧨🧨💣🧨🧨🧨💣🧨🧨🧨
+  
 ## 1.2 🎙️ [**Eigene WakeWords als ZIP**](https://github.com/GigaGremlin/esp32-voice-assistant-4-home-assistant/tree/main/WakeWord) <p> 
 [**Hey BigBrother, Hey Charlie, Hey McFly, Hey BrainBug**](https://github.com/GigaGremlin/esp32-voice-assistant-4-home-assistant/tree/main/WakeWord)
   <p> (je ZIP mit JSON + TFLITE - entpacken nach `/config/wakewords/`).
@@ -122,9 +123,7 @@ Hier kann jetzt auch direkt an einigen anderen “Stellschrauben“ gedreht werd
 Die **ESPhome_GUI-V5.exe** erfüllt die gleichen Funktionen wie die neue Web-Version, 
 <p> nur die automatische Download-Funktion für die Custom Wake Words sind nicht enthalten!
 
-* 🎛 [**GGFW Personalizer Tool (EXE)**](gui-tool/)
-* 🎛 [**New-ESPhome_GUI (EXE)**](gui-tool/)
-  
+* 🎛 [**New GGFW-Personalizer Tool (ESPhome_GUI-V5.exe)**](gui-tool/)<p> 
 **Nutze dieses offline Tool, um Deine WLAN-Daten und Namen in der Firmware anzupassen.**
 
 * *******************************************************************************
