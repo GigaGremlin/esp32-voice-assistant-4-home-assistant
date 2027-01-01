@@ -85,8 +85,6 @@ verstehe ich jetzt auch die Probleme, die einige von Euch beim Nachbau hatten.
     <p> Verdrahtungsplan, Lötpunkte &amp; was entfällt... </i></p>
 </div>
 
----
-
 ## 🛠️ Downloads & Firmware
 
 Wähle die passende Version für deine Hardware:
