@@ -5,7 +5,7 @@
 
 ---
 
-## Über dieses Projekt
+## 📻 Über dieses Projekt
 
 **(ESP32-S3 WROOM-1-N16-R8) Home Assistant Voice Assistant Pro Version**
 
@@ -21,8 +21,8 @@ Ich verwende die üblichen Verdächtigen: einen Max98357A als Verstärker und ei
 
 Und was Preis und Leistung angeht, ist dieser Voice Assistant für Home Assistant, gemessen an vergleichbaren Assistenten, immer noch deutlich preiswerter und durch den integrierten Präsenzmelder ist er sogar überlegen, da Anbindung & Steuerung nicht über eine zusätzliche Bluetooth- oder ZigBee-Verbindung erfolgt.
 
-* **Baukosten ohne den 3D Druck:** ca. 35€
-* **Geschätzter Marktwert:** 80-120 Euro
+* **🛠 Baukosten ohne den 3D Druck:** ca. 35€
+* **💵 Geschätzter Marktwert:** 80-120 Euro
 
 ---
 
@@ -38,13 +38,16 @@ The component list is, as usual, kept very simple and inexpensive. I am using th
 
 Regarding price and performance, this Voice Assistant for Home Assistant is still significantly less expensive compared to similar assistants, and due to the integrated presence detector, it is even superior, as connection and control do not require an additional Bluetooth or ZigBee link.
 
-* **Construction costs without 3D print:** approx. €35
-* **Estimated market value:** €80–120
+* **🛠 Construction costs without 3D print:** approx. €35
+* **💵 Estimated market value:** €80–120
 
 ---
 
 > [!NOTE]
-> **Anschlussbelegung:** Die notwendige Anschlussbelegung ist natürlich in die YAML-Datei integriert. / The necessary pin assignment is integrated into the YAML file.
+> **Anschlussbelegung:** Die notwendige Anschlussbelegung ist natürlich in die YAML-Datei integriert.<p> 
+> **Pinout:** Of course, the necessary pinout is integrated into the YAML file as well.
+
+---
 
 <div align="center">
   <img width="800" alt="Pinbelegung" src="https://github.com/user-attachments/assets/3639ec3c-d429-47fd-81cf-6061cc5eb183" />
@@ -75,12 +78,12 @@ verstehe ich jetzt auch die Probleme, die einige von Euch beim Nachbau hatten.
 
 ---
 * *******************************************************************************
-### 📡 Aber was, wenn ich kein Radar-Modul will ??!
+### 📡 Aber was, wenn ich kein Radar-Modul will ⁉️
 ... kein Problem, dann diese Kabel einfach weglassen...
 Meine neue Firmware-GUI Version kann jetzt beide Varianten aus der 
 neuen Universal-Firmware für Deine Home Assistant Ansprüche erstellen. 
 
-Wer kein LD2410 Radar Modul nutzt, kann einfach den Haken in der GUI weglassen. 
+📎Wer kein LD2410 Radar Modul nutzt, kann einfach den Haken in der GUI weglassen. 
 Die Standardeinstellung ist ausgeschaltet, aber alle anderen sollten den Haken setzen! 
 Hier kann jetzt auch direkt an einigen anderen “Stellschrauben“ gedreht werden.
 * *******************************************************************************
@@ -104,20 +107,23 @@ Hier kann jetzt auch direkt an einigen anderen “Stellschrauben“ gedreht werd
 
 * *******************************************************************************
 
-## 1. ‼️NEU - Online Tool zur Personalisierung der Firmware‼️
+## 1.1 ‼️NEU - Online Tool zur Personalisierung der Firmware‼️
 ### **Achtung !!!** - Nutze am einfachsten das neue 🪄 Online-Tool, <p> um WLAN-Daten und Namen direkt in der Firmware anzupassen.
 * 🌐 [**GGFW Generator Webseite (online, ohne Installation)**](https://gigagremlin.github.io/esp32-voice-assistant-4-home-assistant/GGFW_Generator_Web.html)
   <p> das neue Konfigurations-GUI direkt im Browser, inkl. WakeWord-Auswahl.
-* 🎙️ [**Eigene WakeWords als ZIP**](https://github.com/GigaGremlin/esp32-voice-assistant-4-home-assistant/tree/main/WakeWord) – hey_bigbrother, hey_brainbug, hey_charlie, hey_mcfly
-  <p> (je ZIP mit JSON + TFLITE - entpacken nach `/config/wakewords/`).
 
-## 1.1 💾 Offline Tools zur Personalisierung der Firmware
+## 1.2 🎙️ [**Eigene WakeWords als ZIP**](https://github.com/GigaGremlin/esp32-voice-assistant-4-home-assistant/tree/main/WakeWord) <p> 
+[**Hey BigBrother, Hey Charlie, Hey McFly, Hey BrainBug**](https://github.com/GigaGremlin/esp32-voice-assistant-4-home-assistant/tree/main/WakeWord)
+  <p> (je ZIP mit JSON + TFLITE - entpacken nach `/config/wakewords/`).
+  <p>🧨🧨🧨💣🧨🧨🧨💣🧨🧨🧨💣🧨🧨🧨💣🧨🧨🧨💣🧨🧨🧨💣🧨🧨🧨
+    
+## 1.3 💾 Offline Tools zur Personalisierung der Firmware
 **Wichtig !!!** - für die neue Universal Firmware gibt es natürlich auch ein neues GuiTool **ESPhome_GUI-V5.exe**
 Die **ESPhome_GUI-V5.exe** erfüllt die gleichen Funktionen wie die neue Web-Version, 
 <p> nur die automatische Download-Funktion für die Custom Wake Words sind nicht enthalten!
 
-* 🖥️ [**GGFW Personalizer Tool (EXE)**](gui-tool/)
-* 🖥️ [**New-ESPhome_GUI (EXE)**](gui-tool/)
+* 🎛 [**GGFW Personalizer Tool (EXE)**](gui-tool/)
+* 🎛 [**New-ESPhome_GUI (EXE)**](gui-tool/)
   
 **Nutze dieses offline Tool, um Deine WLAN-Daten und Namen in der Firmware anzupassen.**
 
@@ -127,24 +133,31 @@ Die **ESPhome_GUI-V5.exe** erfüllt die gleichen Funktionen wie die neue Web-Ver
 **Wähle die passende Firmware Version für deine Hardware:**
 * *******************************************************************************
 
-### 2. Firmware old PinOut Version (YAML Dateien)
-* 📥 [**Standard Version**](firmware/standard/) – Ohne Radar-Modul.
-* 📥 [**Radar Version**](firmware/radar/) – Optimiert für Anwesenheitserkennung.
-* *******************************************************************************
-### 2.2 Firmware new PinOut Version (YAML Dateien)
+### 2.1 Firmware ‼️new PinOut Version‼️ (YAML Dateien)
 **(Achtung - Bitte nur noch die Neue Version verwenden !!!)**
+* 📥 [**Universal Version 2.0**](firmware/new/GGFW-ESP32S3-VAxx_Universal_2.0.yaml) <p>
+* ‼️Neue Hardware-Version‼️mit ☢️Line-Out oder Verstärker (also PCM5102A statt MAX98357A) <p>
+  [🔌 Pin-Layout & Verdrahtungsplan](https://gigagremlin.github.io/esp32-voice-assistant-4-home-assistant/PinLayout_PCM5102A_GGFW-VAxx_1.2.html)
+  
+---
+*  Aktuelles Universal-Setup ([**Release [v2.1.0]**](https://github.com/GigaGremlin/esp32-voice-assistant-4-home-assistant/releases/tag/v2.1.0)).
 * 📥 [**New PinOut Version - Universal Version**](firmware/new/) – Optimiert für alle S3 Module.
 * 📥 [**Universal 1.2 – PCM5102A Line-Out Variante**](firmware/new/GGFW-ESP32S3-VAxx_Universal_1.2_PCM5102A.yaml)
-* <p> Neue Hardware-Version mit Line-Out (PCM5102A statt MAX98357A) – [🔌 Pin-Layout & Verdrahtungsplan](https://gigagremlin.github.io/esp32-voice-assistant-4-home-assistant/PinLayout_PCM5102A_GGFW-VAxx_1.2.html)
-* 📥 [**Universal 2.0 – aktuelle Version**](firmware/new/GGFW-ESP32S3-VAxx_Universal_2.0.yaml) – aktuelles Universal-Setup (Release [v2.1.0](https://github.com/GigaGremlin/esp32-voice-assistant-4-home-assistant/releases/tag/v2.1.0)).
+
 * 📁 [Alle Firmware-Versionen durchsuchen](firmware/)
+
+---
+
+### 2.2 Firmware ☣️old PinOut Version☣️ (YAML Dateien)
+* 📥 [**Standard Version**](firmware/standard/) – Ohne Radar-Modul.
+* 📥 [**Radar Version**](firmware/radar/) – Optimiert für Anwesenheitserkennung.
 
 * *******************************************************************************
 * *******************************************************************************
 
 ### 3. Gehäuse & 3D-Druck
 * 📐 [3D-Druck Dateien (STL)](3D-Print/)
-* 📥 [**MaxiRadar-Version (S3-MaxiBox mit Radar, 9 STL)**](3D-Print/MaxiRadar-Version/) – Gehäuse-Set für die MaxiRadar-Variante (BassTube, Bottom, Center, Feet, Top, Switch, …).
+* 📢 [**MaxiRadar-Version (S3-MaxiBox mit Radar, 9 STL)**](3D-Print/MaxiRadar-Version/) – Gehäuse-Set für die MaxiRadar-Variante (BassTube, Bottom, Center, Feet, Top, Switch, …).
 
 **Update: Dezember 2026** – Neues Großes Maxi-Gehäuse für einen 6,5" / 165mm Lautsprecher:
 <div align="center">
